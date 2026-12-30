@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Brand Colors (extracted from Zenin Pharmaceuticals logo) */
+  --color-navy-950: #0c2344;
+  --color-navy-900: #133a6e;
+  --color-navy-800: #1a4b8c;
+  --color-navy-700: #245ea8;
+  --color-navy-100: #e3edf8;
+  --color-navy-50: #f2f7fc;
+
+  --color-pharma-700: #0f6e34;
+  --color-pharma-600: #158a43;
+  --color-pharma-500: #1ba351;
+  --color-pharma-100: #dcf4e5;
+  --color-pharma-50: #effaf3;
+
+  /* Secondary Soft Pastel & Mint Surfaces */
+  --color-mint-50: #f3fbf7;
+  --color-mint-100: #e4f6ec;
+  --color-mint-200: #c7ecd7;
+
+  --color-paleblue-50: #f4f8fd;
+  --color-paleblue-100: #e8f1fb;
+  --color-paleblue-200: #cfe1f7;
+
+  --color-blush-50: #fdf5f7;
+  --color-cream-50: #fcfaf4;
+
+  /* Typography */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
