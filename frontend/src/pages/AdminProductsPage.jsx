@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Download, Plus, Upload } from 'lucide-react';
+import { Download, Pencil, Plus, Upload } from 'lucide-react';
 import api from '../services/api.js';
 import AdminLayout from '../components/layout/AdminLayout.jsx';
 import Badge from '../components/ui/Badge.jsx';
@@ -16,9 +16,10 @@ export default function AdminProductsPage() {
   const toast = useToastStore();
 
   const [createOpen, setCreateOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [importOpen, setImportOpen] = useState(false);
   const [csvText, setCsvText] = useState('');
-  const [form, setForm] = useState({
+  const emptyForm = {
     name: '',
     sku: '',
     composition: '',
@@ -29,8 +30,41 @@ export default function AdminProductsPage() {
     drugSchedule: 'OTC',
     prescriptionRequired: false,
     saleEnabled: false,
+    isFeatured: false,
+    isBestseller: false,
+    isNewArrival: false,
+    isHerbal: false,
     status: 'draft',
-  });
+  };
+  const [form, setForm] = useState(emptyForm);
+
+  const openCreateModal = () => {
+    setEditingId(null);
+    setForm(emptyForm);
+    setCreateOpen(true);
+  };
+
+  const openEditModal = (p) => {
+    setEditingId(p.id);
+    setForm({
+      name: p.name || '',
+      sku: p.sku || '',
+      composition: p.composition || '',
+      packingInfo: p.packingInfo || '',
+      mrp: p.mrp ?? '',
+      sellingPrice: p.sellingPrice ?? '',
+      quantityAvailable: String(p.quantityAvailable ?? 0),
+      drugSchedule: p.drugSchedule || 'OTC',
+      prescriptionRequired: Boolean(p.prescriptionRequired),
+      saleEnabled: Boolean(p.saleEnabled),
+      isFeatured: Boolean(p.isFeatured),
+      isBestseller: Boolean(p.isBestseller),
+      isNewArrival: Boolean(p.isNewArrival),
+      isHerbal: Boolean(p.isHerbal),
+      status: p.status || 'draft',
+    });
+    setCreateOpen(true);
+  };
 
   const { data: products = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['admin-products'],
@@ -40,18 +74,24 @@ export default function AdminProductsPage() {
     },
   });
 
-  const createMutation = useMutation({
+  const saveMutation = useMutation({
     mutationFn: async (payload) => {
+      if (editingId) {
+        const res = await api.patch(`/admin/products/${editingId}`, payload);
+        return res.data;
+      }
       const res = await api.post('/admin/products', payload);
       return res.data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-products'] });
-      toast.success('Product created', 'Saved to database.');
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      toast.success(editingId ? 'Product updated' : 'Product created', 'Saved to database.');
       setCreateOpen(false);
+      setEditingId(null);
     },
     onError: (err) => {
-      toast.error('Create failed', err.response?.data?.message || 'Check product fields.');
+      toast.error('Save failed', err.response?.data?.message || 'Check product fields.');
     },
   });
 
@@ -62,6 +102,7 @@ export default function AdminProductsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-products'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
       toast.success('Status updated');
     },
   });
@@ -107,7 +148,7 @@ export default function AdminProductsPage() {
               <Upload className="h-4 w-4" aria-hidden="true" />
               Bulk CSV Import
             </Button>
-            <Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}>
+            <Button variant="primary" size="sm" onClick={openCreateModal}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add Product
             </Button>
@@ -167,6 +208,14 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openEditModal(p)}
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          Edit
+                        </Button>
                         {p.status !== 'active' ? (
                           <Button
                             variant="softMint"
@@ -193,15 +242,22 @@ export default function AdminProductsPage() {
           </div>
         )}
 
-        {/* Create Modal */}
-        <Modal isOpen={createOpen} onClose={() => setCreateOpen(false)} title="Create Product">
+        {/* Create / Edit Modal */}
+        <Modal
+          isOpen={createOpen}
+          onClose={() => {
+            setCreateOpen(false);
+            setEditingId(null);
+          }}
+          title={editingId ? 'Edit Product' : 'Create Product'}
+        >
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              createMutation.mutate({
+              saveMutation.mutate({
                 ...form,
                 mrp: Number(form.mrp || 0),
-                sellingPrice: form.sellingPrice ? Number(form.sellingPrice) : null,
+                sellingPrice: form.sellingPrice !== '' ? Number(form.sellingPrice) : null,
                 quantityAvailable: Number(form.quantityAvailable || 0),
               });
             }}
@@ -254,16 +310,58 @@ export default function AdminProductsPage() {
                 onChange={(e) => setForm({ ...form, quantityAvailable: e.target.value })}
               />
             </div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
-              <input
-                type="checkbox"
-                checked={form.prescriptionRequired}
-                onChange={(e) => setForm({ ...form, prescriptionRequired: e.target.checked })}
-              />
-              Prescription Required (requires pharmacist review)
-            </label>
-            <Button type="submit" variant="primary" loading={createMutation.isPending} className="w-full">
-              Save Product
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.isFeatured}
+                  onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
+                />
+                Featured Product
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.isBestseller}
+                  onChange={(e) => setForm({ ...form, isBestseller: e.target.checked })}
+                />
+                Best Seller
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.isNewArrival}
+                  onChange={(e) => setForm({ ...form, isNewArrival: e.target.checked })}
+                />
+                New Arrival
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.isHerbal}
+                  onChange={(e) => setForm({ ...form, isHerbal: e.target.checked })}
+                />
+                Herbal Product
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.saleEnabled}
+                  onChange={(e) => setForm({ ...form, saleEnabled: e.target.checked })}
+                />
+                Online Sale Enabled
+              </label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                <input
+                  type="checkbox"
+                  checked={form.prescriptionRequired}
+                  onChange={(e) => setForm({ ...form, prescriptionRequired: e.target.checked })}
+                />
+                Prescription Required
+              </label>
+            </div>
+            <Button type="submit" variant="primary" loading={saveMutation.isPending} className="w-full">
+              {editingId ? 'Update Product' : 'Save Product'}
             </Button>
           </form>
         </Modal>
