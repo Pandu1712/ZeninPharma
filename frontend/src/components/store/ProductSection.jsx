@@ -22,19 +22,23 @@ export default function ProductSection({
   const addToCart = useAddToCart();
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
+    <section className="mx-auto max-w-[1920px] px-4 py-5 sm:px-6 lg:px-8">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="border-l-4 border-pharma-600 pl-4">
           {badge && <Badge tone={badgeTone}>{badge}</Badge>}
-          <h2 className="mt-2 text-2xl font-extrabold text-navy-950 sm:text-3xl">{title}</h2>
-          {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="mt-1 text-sm text-slate-600 lg:whitespace-nowrap">{subtitle}</p>
+          )}
         </div>
         <Link
           to={viewAllTo}
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-pharma-700 hover:text-navy-900"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-paleblue-200 bg-white px-4 py-2 text-xs font-bold text-navy-900 shadow-2xs transition-colors hover:border-pharma-600 hover:bg-mint-50 hover:text-pharma-700"
         >
           View All
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
 
@@ -57,7 +61,14 @@ export default function ProductSection({
                 key={product.id}
                 product={product}
                 adding={addToCart.isPending}
-                onAddToCart={(p) => addToCart.mutate({ productId: p.id, quantity: 1 })}
+                onAddToCart={(p) =>
+                  addToCart.mutate({
+                    productId: p.id,
+                    quantity: 1,
+                    name: p.name,
+                    price: p.price,
+                  })
+                }
               />
             ))}
           </div>

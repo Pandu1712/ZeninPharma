@@ -24,7 +24,7 @@ export default function CataloguePage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1920px] px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-paleblue-100 pb-6 md:flex-row md:items-end">
         <div>

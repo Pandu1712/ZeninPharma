@@ -60,7 +60,7 @@ export default function ProductsPage({ mode = 'all' }) {
         : 'All Products';
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1920px] px-4 py-10 sm:px-6 lg:px-8">
       <PageMeta
         title={pageTitle}
         description="Browse quality-assured pharmaceutical and wellness products from Zenin Pharmaceuticals."

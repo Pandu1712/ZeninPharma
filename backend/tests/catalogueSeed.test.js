@@ -20,7 +20,7 @@ describe('Zenin Pharmaceuticals 2025 PDF Catalogue Seeder', () => {
       const q = sql.trim().replace(/\s+/g, ' ');
       if (q.startsWith('SELECT id FROM categories')) return [{ id: 1 }];
       if (q.startsWith('INSERT INTO products')) {
-        assert.match(sql, /NULL, \?, \?, \?, 0, \?, 'draft', \?, 0\)/);
+        assert.match(sql, /NULL, \?, \?, \?, 0, \?, \?, 'draft', \?, 0\)/);
         insertedProducts.push({ sku: params[1], name: params[2], mrp: params[10] });
         return { insertId: nextId++ };
       }

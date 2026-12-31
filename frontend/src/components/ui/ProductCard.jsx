@@ -20,14 +20,14 @@ export default function ProductCard({ product, onAddToCart, adding = false }) {
         {/* Product Image */}
         <Link
           to={`/products/${product.slug}`}
-          className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-paleblue-50"
+          className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-white"
         >
           {product.imageUrl ? (
             <img
               src={product.imageUrl}
               alt={product.name}
               loading="lazy"
-              className="h-full w-full object-contain p-3"
+              className="h-full w-full object-contain p-1"
             />
           ) : (
             <Pill className="h-10 w-10 text-navy-700/40" aria-hidden="true" />
@@ -81,16 +81,24 @@ export default function ProductCard({ product, onAddToCart, adding = false }) {
           </span>
         </div>
 
-        <Button
-          variant={inStock ? 'pharma' : 'outline'}
-          size="sm"
-          disabled={!inStock}
-          loading={adding}
-          onClick={() => onAddToCart?.(product)}
-        >
-          <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-          Add
-        </Button>
+        {product.requiresPrescription ? (
+          <Link to={`/products/${product.slug}`}>
+            <Button variant="outline" size="sm">
+              Rx Details
+            </Button>
+          </Link>
+        ) : (
+          <Button
+            variant={inStock ? 'pharma' : 'outline'}
+            size="sm"
+            disabled={!inStock}
+            loading={adding}
+            onClick={() => onAddToCart?.(product)}
+          >
+            <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+            Add
+          </Button>
+        )}
       </div>
     </article>
   );

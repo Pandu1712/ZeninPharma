@@ -23,7 +23,7 @@ export default function CustomerLayout({ children }) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1920px] px-4 py-10 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Sidebar */}
         <aside className="lg:col-span-3">

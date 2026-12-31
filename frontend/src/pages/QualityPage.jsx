@@ -26,7 +26,7 @@ const STANDARDS = [
 
 export default function QualityPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1920px] px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
         <Badge tone="mint">Quality &amp; Compliance</Badge>
         <h1 className="mt-3 text-3xl font-extrabold text-navy-950 sm:text-4xl">

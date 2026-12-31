@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Award,
   Building2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   HeartPulse,
+  Info,
   Instagram,
   Leaf,
   Lock,
@@ -18,6 +21,12 @@ import {
   UserCheck,
 } from 'lucide-react';
 import heroDeliveryImg from '../assets/hero-delivery.jpg';
+import heroAllergicImg from '../assets/hero-allergic-care.jpg';
+import heroGynecologyImg from '../assets/hero-gynecology-care.jpg';
+import whyBanyanTreeImg from '../assets/why-banyan-tree.jpg';
+import whyHerbalMortarImg from '../assets/why-herbal-mortar.jpg';
+import whyPackagingLineImg from '../assets/why-packaging-line.jpg';
+import whyAuthenticBoxImg from '../assets/why-authentic-box.jpg';
 import zeninLogo from '../assets/zenin-logo.jpg';
 import api from '../services/api.js';
 import { useCategories } from '../hooks/useCatalogue.js';
@@ -59,30 +68,65 @@ const TRUST_CARDS = [
   },
 ];
 
-const CARE_PILLARS = [
+const HERO_SLIDES = [
   {
-    icon: Leaf,
-    badge: 'Purity & Science',
-    tone: 'mint',
-    title: 'Rooted in Trust & Nature',
+    id: 'doorstep',
+    badgeText: 'Quality-Assured Pharmaceutical Care',
+    titleLine1: 'Healthcare',
+    titleLine2: 'Delivered to Your',
+    titleLine3: 'Doorstep',
     description:
-      'Guided by our banyan-inspired heritage of strength and care, every formulation is handled with precision and integrity.',
+      'Order authentic Zenin Pharmaceuticals formulations, wellness essentials, and get reliable tracked doorstep delivery.',
+    primaryCta: { label: 'Order Medicines', to: '/products' },
+    secondaryCta: { label: 'Quality Standards', to: '/quality' },
+    type: 'photo',
+    photo: heroDeliveryImg,
+    photoAlt: 'Zenin Pharmaceuticals delivery specialist holding a care parcel',
   },
   {
-    icon: PackageCheck,
-    badge: 'Safe Handling',
-    tone: 'blue',
-    title: 'Controlled Storage & Packaging',
+    id: 'range',
+    badgeText: 'ISO 9001:2015 Certified • Since 2017',
+    titleLine1: '150+ Trusted',
+    titleLine2: 'Pharmaceutical',
+    titleLine3: 'Formulations',
     description:
-      'Clean, tamper-evident packaging designed to protect product stability from our facility to your home.',
+      'Explore 16 therapeutic categories manufactured across 40+ WHO-GMP certified partner plants with transparent MRP & batch tracking.',
+    primaryCta: { label: 'Browse All Products', to: '/products' },
+    secondaryCta: { label: 'About Zenin', to: '/about' },
+    type: 'showcase',
+    showcaseImages: [
+      { src: '/products/zn-pk-16.jpg', alt: 'ZPAR 650', label: 'ZPAR 650' },
+      { src: '/products/zn-hs-01.jpg', alt: 'Zencical D3 60K', label: 'Zencical D3' },
+      { src: '/products/zn-pp-01.jpg', alt: 'Zenin Protein Badam Pista', label: 'Zenin Protein' },
+    ],
   },
   {
-    icon: Award,
-    badge: 'Verified Catalogue',
-    tone: 'cream',
-    title: 'Authentic Product Information',
+    id: 'herbal',
+    badgeText: 'Allergic Rhinitis, Cold & Wellness Care',
+    titleLine1: 'Targeted Relief,',
+    titleLine2: 'Trusted Daily',
+    titleLine3: 'Care Range',
     description:
-      'Accurate compositions, pack sizes, and transparent stock availability—never guesswork.',
+      'Explore Zenin formulations for allergic rhinitis, sneezing, nasal congestion, cough, and seasonal wellness.',
+    primaryCta: { label: 'Explore Cold & Allergy', to: '/categories/allergic-rhinitis-cold' },
+    secondaryCta: { label: 'All Categories', to: '/categories' },
+    type: 'photo',
+    photo: heroAllergicImg,
+    photoAlt: 'Zenin Pharmaceuticals Allergic Rhinitis, Sneezing and Congestion Care',
+  },
+  {
+    id: 'gynecology',
+    badgeText: 'Gynecology & Maternal Wellness',
+    titleLine1: 'Dedicated Women’s',
+    titleLine2: 'Health & Prenatal',
+    titleLine3: 'Care Range',
+    description:
+      'Explore Zenin Pharmaceuticals Gynecology formulations including iron, folic acid, and prenatal care essentials.',
+    primaryCta: { label: 'Explore Gynecology', to: '/categories/gynecology' },
+    secondaryCta: { label: 'All Categories', to: '/categories' },
+    type: 'photo',
+    photo: heroGynecologyImg,
+    photoAlt: 'Zenin Pharmaceuticals Gynecology and Maternal Care',
   },
 ];
 
@@ -91,11 +135,23 @@ export default function HomePage() {
   const toast = useToastStore();
   const { data: categories = [], isLoading: categoriesLoading } = useCategories();
 
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
   const [category, setCategory] = useState('');
   const [formulation, setFormulation] = useState('');
   const [skuOrName, setSkuOrName] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribing, setSubscribing] = useState(false);
+
+  useEffect(() => {
+    if (heroPaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [heroPaused]);
+
+  const currentSlide = HERO_SLIDES[activeSlide];
 
   const handleQuickFilter = (e) => {
     e.preventDefault();
@@ -129,76 +185,150 @@ export default function HomePage() {
         description="Zenin Pharmaceuticals — Your Health is our Priority. Quality-assured formulations, wellness essentials, and tracked doorstep delivery."
       />
 
-      {/* 1. Premium Hero Section */}
-      <section className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0c2344] text-white shadow-sm">
-          <div className="grid items-center gap-6 px-6 pt-8 pb-6 sm:px-10 sm:pt-12 lg:grid-cols-12 lg:px-12 lg:pb-4">
-            <div className="relative z-10 space-y-5 lg:col-span-7 lg:pb-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex -space-x-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-mint-100 text-pharma-700">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-paleblue-100 text-navy-900">
-                    <UserCheck className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-blush-50 text-rose-600">
-                    <HeartPulse className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-                <div>
-                  <div className="flex items-center gap-0.5 text-amber-400" aria-hidden="true">
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    <Star className="h-3.5 w-3.5 fill-current" />
+      {/* 1. Premium Hero Carousel Section */}
+      <section className="px-2 pt-3 pb-3 sm:px-4 lg:px-6">
+        <div
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:min-h-[calc(100vh-148px)] lg:flex-col lg:justify-between"
+        >
+          <div className="relative my-auto flex-1 flex items-center px-6 pt-6 pb-4 sm:px-10 sm:pt-8 lg:px-12 lg:py-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="grid w-full items-center gap-6 lg:grid-cols-12"
+              >
+                <div className="relative z-10 space-y-4 lg:col-span-7">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex -space-x-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-mint-100 text-pharma-700">
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-paleblue-100 text-navy-900">
+                        <UserCheck className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-blush-50 text-rose-600">
+                        <HeartPulse className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-0.5 text-amber-400" aria-hidden="true">
+                        <Star className="h-3.5 w-3.5 fill-current" />
+                        <Star className="h-3.5 w-3.5 fill-current" />
+                        <Star className="h-3.5 w-3.5 fill-current" />
+                        <Star className="h-3.5 w-3.5 fill-current" />
+                        <Star className="h-3.5 w-3.5 fill-current" />
+                      </div>
+                      <p className="text-xs font-medium text-slate-200">
+                        {currentSlide.badgeText}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-xs font-medium text-slate-200">
-                    Quality-Assured Pharmaceutical Care
+
+                  <h1 className="text-3xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl">
+                    {currentSlide.titleLine1}
+                    <br />
+                    {currentSlide.titleLine2}
+                    <br />
+                    {currentSlide.titleLine3}
+                  </h1>
+
+                  <p className="max-w-md text-sm leading-relaxed text-slate-200">
+                    {currentSlide.description}
                   </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                    <Link
+                      to={currentSlide.primaryCta.to}
+                      className="inline-flex items-center justify-center rounded-full bg-pharma-500 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pharma-600"
+                    >
+                      {currentSlide.primaryCta.label}
+                    </Link>
+                    <Link
+                      to={currentSlide.secondaryCta.to}
+                      className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                    >
+                      {currentSlide.secondaryCta.label}
+                    </Link>
+                  </div>
                 </div>
-              </div>
 
-              <h1 className="text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl">
-                Healthcare
-                <br />
-                Delivered to Your
-                <br />
-                Doorstep
-              </h1>
+                <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
+                  {currentSlide.type === 'photo' ? (
+                    <img
+                      src={currentSlide.photo}
+                      alt={currentSlide.photoAlt}
+                      className="h-56 w-auto rounded-2xl object-cover object-top shadow-lg sm:h-72 lg:h-[330px]"
+                    />
+                  ) : (
+                    <div className="grid w-full max-w-md grid-cols-3 gap-3">
+                      {currentSlide.showcaseImages.map((item) => (
+                        <div
+                          key={item.label}
+                          className="flex flex-col items-center rounded-2xl border border-white/15 bg-white p-2.5 text-center shadow-lg"
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.alt}
+                            className="h-32 w-full rounded-xl object-contain sm:h-40 lg:h-48"
+                          />
+                          <span className="mt-2 truncate w-full text-[11px] font-bold text-navy-950">
+                            {item.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-              <p className="max-w-md text-sm leading-relaxed text-slate-200 sm:text-base">
-                Order authentic Zenin Pharmaceuticals formulations, wellness essentials, and get
-                reliable tracked doorstep delivery.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  to="/products"
-                  className="inline-flex items-center justify-center rounded-full bg-pharma-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-pharma-600"
-                >
-                  Order Medicines
-                </Link>
-                <Link
-                  to="/quality"
-                  className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  Quality Standards
-                </Link>
-              </div>
+          {/* Carousel Controls & Indicators */}
+          <div className="relative z-20 flex items-center justify-between px-4 pb-2 sm:px-8 lg:px-12">
+            <div className="flex items-center gap-2">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    activeSlide === idx
+                      ? 'w-7 bg-pharma-400'
+                      : 'w-2 bg-white/35 hover:bg-white/60'
+                  }`}
+                />
+              ))}
             </div>
 
-            <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
-              <img
-                src={heroDeliveryImg}
-                alt="Zenin Pharmaceuticals delivery specialist holding a care parcel"
-                className="h-64 w-auto rounded-2xl object-cover object-top sm:h-80 lg:h-[360px]"
-              />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                }
+                aria-label="Previous slide"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                aria-label="Next slide"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
 
-          <div className="relative z-20 px-4 pb-5 sm:px-8 lg:px-12 lg:pb-7">
+          <div className="relative z-20 px-4 pb-5 sm:px-8 lg:px-12 lg:pb-6">
             <form
               onSubmit={handleQuickFilter}
               className="flex flex-col gap-3 rounded-2xl bg-white p-3.5 text-navy-900 shadow-lg lg:flex-row lg:items-center lg:rounded-full lg:px-5 lg:py-2.5"
@@ -270,7 +400,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Company Highlights Strip */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_CARDS.map((card) => {
             const Icon = card.icon;
@@ -288,7 +418,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Zenin Company Introduction */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 rounded-3xl border border-paleblue-200 bg-paleblue-50/50 p-6 sm:p-10 lg:grid-cols-12">
           <div className="flex justify-center lg:col-span-4">
             <div className="rounded-3xl border border-mint-200 bg-white p-6 text-center shadow-xs">
@@ -326,17 +456,22 @@ export default function HomePage() {
       </section>
 
       {/* 4. Featured Categories (Real API) */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4">
-          <div>
+      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="border-l-4 border-pharma-600 pl-4">
             <Badge tone="mint">Browse by Category</Badge>
-            <h2 className="mt-2 text-2xl font-extrabold text-navy-950">Featured Categories</h2>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+              Featured Categories
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 lg:whitespace-nowrap">
+              Explore therapeutic sections curated from our 2025 pharmaceutical catalogue.
+            </p>
           </div>
           <Link
             to="/categories"
-            className="inline-flex items-center gap-1 text-sm font-bold text-pharma-700 hover:text-navy-900"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-paleblue-200 bg-white px-4 py-2 text-xs font-bold text-navy-900 shadow-2xs transition-colors hover:border-pharma-600 hover:bg-mint-50 hover:text-pharma-700"
           >
-            All Categories <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            All Categories <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
 
@@ -411,43 +546,120 @@ export default function HomePage() {
       </div>
 
       {/* 6. Why Choose Zenin */}
-      <section className="border-t border-paleblue-100 bg-white py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <Badge tone="blue">Why Choose Zenin</Badge>
-            <h2 className="mt-3 text-2xl font-extrabold text-navy-950 sm:text-3xl">
-              Designed Around Clarity, Safety &amp; Calm
-            </h2>
-          </div>
+      <section className="border-t border-paleblue-100 bg-gradient-to-br from-mint-50/90 via-[#f4faf5] to-mint-100/70 py-8">
+        <div className="mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            {/* Left Intro + Herbal Mortar */}
+            <div className="flex flex-col justify-between lg:col-span-4">
+              <div className="space-y-3 text-left">
+                <img
+                  src={zeninLogo}
+                  alt="Zenin Pharmaceuticals"
+                  className="h-12 w-auto object-contain mix-blend-multiply"
+                />
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-pharma-100 px-3.5 py-1 text-xs font-bold text-pharma-700">
+                    <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
+                    Why Choose Zenin
+                  </span>
+                </div>
+                <h2 className="text-2xl leading-tight font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+                  Designed Around Clarity, Safety &amp; Calm
+                </h2>
+                <div className="h-1 w-10 rounded-full bg-pharma-600" />
+                <p className="text-sm leading-relaxed text-slate-600">
+                  Quality-assured formulations, controlled packaging, and transparent product
+                  details.
+                </p>
+              </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {CARE_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <article
-                  key={pillar.title}
-                  className="rounded-3xl border border-paleblue-200 bg-white p-6 shadow-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-paleblue-50">
-                      <Icon className="h-5 w-5 text-pharma-600" aria-hidden="true" />
-                    </div>
-                    <Badge tone={pillar.tone}>{pillar.badge}</Badge>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-navy-900">{pillar.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {pillar.description}
+              <div className="mt-5 overflow-hidden rounded-2xl">
+                <img
+                  src={whyHerbalMortarImg}
+                  alt="Herbal mortar and pestle with tablet and capsule"
+                  className="h-44 w-full object-cover mix-blend-multiply sm:h-48"
+                />
+              </div>
+            </div>
+
+            {/* Right Visual Grid */}
+            <div className="flex flex-col gap-4 lg:col-span-8">
+              {/* Top Wide Banyan Card */}
+              <article className="relative overflow-hidden rounded-3xl border border-pharma-200/70 shadow-sm">
+                <img
+                  src={whyBanyanTreeImg}
+                  alt="Ancient banyan tree representing Zenin strength and care"
+                  className="h-60 w-full object-cover object-center sm:h-64"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#2c6b1f]/75 to-[#1f591a]/95" />
+                <div className="relative z-10 flex h-full flex-col justify-center p-6 text-white sm:absolute sm:inset-y-0 sm:right-0 sm:w-[46%] sm:p-7">
+                  <div className="hidden" />
+                </div>
+                <div className="bg-[#235d1c] p-6 text-white sm:absolute sm:inset-y-0 sm:right-0 sm:flex sm:w-[46%] sm:flex-col sm:justify-center sm:bg-transparent sm:p-7">
+                  <Leaf className="h-6 w-6 text-mint-100" aria-hidden="true" />
+                  <h3 className="mt-2.5 text-xl font-extrabold leading-snug text-white">
+                    Rooted in Trust &amp; Nature
+                  </h3>
+                  <div className="my-2.5 h-0.5 w-10 rounded-full bg-white/70" />
+                  <p className="text-xs leading-relaxed text-white/90 sm:text-[13px]">
+                    Guided by our banyan-inspired heritage of strength and care, every formulation
+                    is handled with precision and integrity.
                   </p>
+                </div>
+              </article>
+
+              {/* Bottom Two Split Photo Cards */}
+              <div className="grid flex-1 gap-4 md:grid-cols-2">
+                <article className="grid overflow-hidden rounded-3xl border border-paleblue-200 bg-white shadow-xs sm:grid-cols-12">
+                  <div className="sm:col-span-5">
+                    <img
+                      src={whyPackagingLineImg}
+                      alt="Controlled pharmaceutical packaging line"
+                      className="h-44 w-full object-cover sm:h-full"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center p-5 sm:col-span-7">
+                    <PackageCheck className="h-6 w-6 text-navy-900" aria-hidden="true" />
+                    <h3 className="mt-2.5 text-base font-extrabold leading-snug text-navy-950">
+                      Controlled Storage &amp; Packaging
+                    </h3>
+                    <div className="my-2 h-0.5 w-8 rounded-full bg-pharma-600" />
+                    <p className="text-xs leading-relaxed text-slate-600">
+                      Clean, tamper-evident packaging designed to protect product stability from our
+                      facility to your home.
+                    </p>
+                  </div>
                 </article>
-              );
-            })}
+
+                <article className="grid overflow-hidden rounded-3xl border border-paleblue-200 bg-white shadow-xs sm:grid-cols-12">
+                  <div className="sm:col-span-5">
+                    <img
+                      src={whyAuthenticBoxImg}
+                      alt="Pharmacist inspecting authentic medicine box"
+                      className="h-44 w-full object-cover sm:h-full"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center p-5 sm:col-span-7">
+                    <Info className="h-6 w-6 text-navy-900" aria-hidden="true" />
+                    <h3 className="mt-2.5 text-base font-extrabold leading-snug text-navy-950">
+                      Authentic Product Information
+                    </h3>
+                    <div className="my-2 h-0.5 w-8 rounded-full bg-pharma-600" />
+                    <p className="text-xs leading-relaxed text-slate-600">
+                      Accurate compositions, pack sizes, and transparent stock availability—never
+                      guesswork.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 7. Distribution Information + Social (Instagram & WhatsApp) */}
-      <section className="border-t border-paleblue-100 bg-paleblue-50/50 py-12">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="border-t border-paleblue-100 bg-paleblue-50/50 py-6">
+        <div className="mx-auto grid max-w-[1920px] gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="rounded-3xl border border-paleblue-200 bg-white p-6 sm:p-8 lg:col-span-7">
             <div className="flex items-center gap-2.5">
               <Building2 className="h-5 w-5 text-navy-900" aria-hidden="true" />
@@ -510,13 +722,13 @@ export default function HomePage() {
       </section>
 
       {/* 8. Newsletter Section */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-navy-900 px-6 py-8 text-white sm:px-10 lg:flex-row">
-          <div className="max-w-lg text-center lg:text-left">
+      <section className="mx-auto max-w-[1920px] px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-navy-900 px-6 py-8 text-white sm:px-10 lg:flex-row lg:items-center">
+          <div className="text-left">
             <h2 className="text-xl font-extrabold sm:text-2xl">
               Stay Updated with Zenin Pharmaceuticals
             </h2>
-            <p className="mt-1 text-sm text-slate-200">
+            <p className="mt-1 text-sm text-slate-200 lg:whitespace-nowrap">
               Receive new formulation announcements and health-care updates directly in your inbox.
             </p>
           </div>

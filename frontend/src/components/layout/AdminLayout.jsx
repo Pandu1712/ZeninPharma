@@ -76,7 +76,7 @@ export default function AdminLayout({ children }) {
   return (
     <div className="flex min-h-screen bg-paleblue-50/50 text-slate-800">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-paleblue-200 bg-white lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-paleblue-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen">
         <div className="flex items-center justify-between border-b border-paleblue-100 px-5 py-4">
           <Link to="/admin" className="flex items-center gap-2">
             <img src={zeninLogo} alt="Zenin Pharmaceuticals" className="h-9 w-auto object-contain" />

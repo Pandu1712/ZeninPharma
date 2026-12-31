@@ -54,8 +54,8 @@ export async function seedCatalogue2025(dbQuery = query) {
         category_id, sku, name, slug, brand, composition, dosage_form,
         pack_size, packing_info, manufacturer, mrp, selling_price,
         prescription_required, drug_schedule, requires_pharmacist_review,
-        sale_enabled, tags, status, is_herbal, is_active
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, 0, ?, 'draft', ?, 0)
+        sale_enabled, tags, image_url, status, is_herbal, is_active
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, 0, ?, ?, 'draft', ?, 0)
       ON DUPLICATE KEY UPDATE
         category_id = VALUES(category_id),
         name = VALUES(name),
@@ -67,6 +67,7 @@ export async function seedCatalogue2025(dbQuery = query) {
         mrp = VALUES(mrp),
         prescription_required = VALUES(prescription_required),
         drug_schedule = VALUES(drug_schedule),
+        image_url = COALESCE(NULLIF(image_url, ''), VALUES(image_url)),
         is_herbal = VALUES(is_herbal)`,
       [
         categoryId,
@@ -84,6 +85,7 @@ export async function seedCatalogue2025(dbQuery = query) {
         schedule,
         rx,
         item.tags || null,
+        item.imageUrl || null,
         item.isHerbal ? 1 : 0,
       ]
     );
