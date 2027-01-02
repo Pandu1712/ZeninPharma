@@ -45,14 +45,14 @@ import trustCheckout3d from '../assets/trust-checkout-3d.jpg';
 import trustDispatch3d from '../assets/trust-dispatch-3d.jpg';
 import trustCare3d from '../assets/trust-care-3d.jpg';
 import aboutPharmaStudio from '../assets/about-pharma-studio.jpg';
-import catPainKiller3d from '../assets/cat-pain-killer-3d.jpg';
-import catAllergic3d from '../assets/cat-allergic-rhinitis-cold-3d.jpg';
-import catAntibiotics3d from '../assets/cat-anti-biotics-3d.jpg';
-import catAntiUlcerants3d from '../assets/cat-anti-ulcerants-3d.jpg';
-import catHealthSupplements3d from '../assets/cat-health-supplements-3d.jpg';
-import catCortizone3d from '../assets/cat-cortizone-3d.jpg';
-import catGynecology3d from '../assets/cat-gynecology-3d.jpg';
-import catNeuro3d from '../assets/cat-neuro-3d.jpg';
+import catPainKiller3d from '../assets/cat-pain-killer-3d.png';
+import catAllergic3d from '../assets/cat-allergic-rhinitis-cold-3d.png';
+import catAntibiotics3d from '../assets/cat-anti-biotics-3d.png';
+import catAntiUlcerants3d from '../assets/cat-anti-ulcerants-3d.png';
+import catHealthSupplements3d from '../assets/cat-health-supplements-3d.png';
+import catCortizone3d from '../assets/cat-cortizone-3d.png';
+import catGynecology3d from '../assets/cat-gynecology-3d.png';
+import catNeuro3d from '../assets/cat-neuro-3d.png';
 import zeninLogo from '../assets/zenin-logo.jpg';
 
 const CATEGORY_VISUALS = {
@@ -775,13 +775,13 @@ export default function HomePage() {
                               repeat: Infinity,
                               ease: 'easeInOut',
                             }}
-                            className="relative z-10 flex h-24 w-28 shrink-0 items-center justify-center"
+                            className="relative z-10 flex h-28 w-32 shrink-0 items-center justify-center"
                           >
                             <img
                               src={visual.image}
                               alt={cat.name}
                               loading="lazy"
-                              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
+                              className="h-full w-full object-contain drop-shadow-[0_10px_14px_rgba(12,35,64,0.14)] transition-transform duration-300 group-hover:scale-108"
                             />
                           </motion.div>
                         )}
