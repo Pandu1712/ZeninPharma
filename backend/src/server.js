@@ -2,23 +2,27 @@ import http from 'node:http';
 import app from './app.js';
 import env from './config/env.js';
 import { closePool, testConnection } from './config/db.js';
+import { bootstrapDatabase } from './db/bootstrapDb.js';
 import { startCronJobs, stopCronJobs } from './jobs/scheduledJobs.js';
 import { logger } from './utils/logger.js';
 
 const server = http.createServer(app);
 
 async function startServer() {
+  // Bind HTTP port immediately so Hostinger health checks never hit 503 during DB init
+  server.listen(env.port, () => {
+    logger.info(`Zenin Pharmaceuticals API listening on port ${env.port} (${env.nodeEnv})`);
+  });
+
   const dbCheck = await testConnection();
   if (dbCheck.connected) {
     logger.info('Hostinger MySQL/MariaDB connection verified.');
+    await bootstrapDatabase();
   } else {
     logger.warn('Starting server without active DB connection', { reason: dbCheck.error });
   }
 
-  server.listen(env.port, () => {
-    logger.info(`Zenin Pharmaceuticals API listening on port ${env.port} (${env.nodeEnv})`);
-    startCronJobs();
-  });
+  startCronJobs();
 }
 
 let isShuttingDown = false;

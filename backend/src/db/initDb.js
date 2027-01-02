@@ -24,21 +24,25 @@ export function parseSqlStatements(sqlContent) {
 }
 
 export async function initDatabase() {
-  if (!env.db.user || !env.db.database) {
-    throw new Error('DB_USER and DB_NAME must be set in .env before running db:init.');
+  const hasDatabaseUrl = Boolean(env.db.databaseUrl);
+  const hasManualDb = Boolean(env.db.user && env.db.database);
+  if (!hasDatabaseUrl && !hasManualDb) {
+    throw new Error('DATABASE_URL or DB_USER + DB_NAME must be set before running db:init.');
   }
 
   const schemaPath = path.join(__dirname, 'schema.sql');
   const schemaSql = await fs.readFile(schemaPath, 'utf8');
   const statements = parseSqlStatements(schemaSql);
 
-  const connection = await mysql.createConnection({
-    host: env.db.host,
-    port: env.db.port,
-    database: env.db.database,
-    user: env.db.user,
-    password: env.db.password,
-  });
+  const connection = hasDatabaseUrl
+    ? await mysql.createConnection(env.db.databaseUrl)
+    : await mysql.createConnection({
+        host: env.db.host,
+        port: env.db.port,
+        database: env.db.database,
+        user: env.db.user,
+        password: env.db.password,
+      });
 
   try {
     for (const statement of statements) {

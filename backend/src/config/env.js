@@ -1,6 +1,14 @@
+import crypto from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load root .env (if present) and backend/.env (Hostinger injects process.env directly)
 dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 /**
  * Normalizes Hostinger local DB host to 127.0.0.1 to avoid IPv6/socket issues.
@@ -17,31 +25,40 @@ function normalizeDbHost(host) {
  */
 export function validateEnv(source = process.env) {
   const errors = [];
+  const warnings = [];
   const port = Number(source.PORT || 5000);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     errors.push('PORT must be a valid TCP port between 1 and 65535.');
   }
 
-  const clientUrl = source.CLIENT_URL || 'http://localhost:5173';
+  let clientUrl = source.CLIENT_URL || 'http://localhost:5173';
   try {
     new URL(clientUrl);
   } catch {
-    errors.push('CLIENT_URL must be a valid URL.');
+    warnings.push('CLIENT_URL is invalid; falling back to http://localhost:5173.');
+    clientUrl = 'http://localhost:5173';
   }
 
   const hasDatabaseUrl = Boolean(source.DATABASE_URL && source.DATABASE_URL.trim());
   const hasManualDb = Boolean(source.DB_USER && source.DB_NAME);
 
   if (source.NODE_ENV === 'production' && !hasDatabaseUrl && !hasManualDb) {
-    errors.push('Production requires either DATABASE_URL or DB_USER + DB_NAME.');
+    warnings.push('Production DB credentials are not set yet (set DATABASE_URL or DB_USER + DB_NAME).');
   }
 
-  if (source.NODE_ENV === 'production' && (!source.JWT_SECRET || source.JWT_SECRET.length < 32)) {
-    errors.push('Production requires a strong JWT_SECRET (at least 32 characters).');
+  const hasStrongJwt = Boolean(source.JWT_SECRET && source.JWT_SECRET.length >= 32);
+  if (source.NODE_ENV === 'production' && !hasStrongJwt) {
+    warnings.push('JWT_SECRET is missing or shorter than 32 chars; using an ephemeral secret until configured.');
   }
 
   if (errors.length > 0) {
     throw new Error(`Environment validation failed: ${errors.join(' ')}`);
+  }
+
+  if (warnings.length > 0 && source === process.env) {
+    for (const warning of warnings) {
+      console.warn(`[ENV WARNING] ${warning}`);
+    }
   }
 
   const nodeEnv = source.NODE_ENV || 'development';
@@ -53,7 +70,9 @@ export function validateEnv(source = process.env) {
     port,
     clientUrl,
     jwt: {
-      secret: source.JWT_SECRET || 'dev-only-zenin-jwt-secret-change-in-production',
+      secret:
+        source.JWT_SECRET ||
+        (isProd ? crypto.randomBytes(48).toString('hex') : 'dev-only-zenin-jwt-secret-change-in-production'),
       expiresIn: source.JWT_EXPIRES_IN || '7d',
     },
     cookie: {
