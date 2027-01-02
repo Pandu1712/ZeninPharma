@@ -146,58 +146,13 @@ export default function Navbar() {
             </button>
           </form>
 
-          {/* Right Unified Glass Capsule (Desktop) */}
-          <div className="hidden items-center gap-3 rounded-2xl border border-white/80 bg-white/65 px-3.5 py-1.5 shadow-xs backdrop-blur-md md:flex">
-            {/* Location */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setCityOpen((prev) => !prev)}
-                className="flex items-center gap-1.5 text-left transition-opacity hover:opacity-80 cursor-pointer"
-                aria-expanded={cityOpen}
-                aria-label="Select delivery location"
-              >
-                <span className="leading-tight">
-                  <span className="block text-[10px] font-medium text-slate-500">
-                    Select location
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-navy-950">
-                    {selectedCity}
-                    <ChevronDown className="h-3 w-3 text-navy-700" aria-hidden="true" />
-                  </span>
-                </span>
-              </button>
-
-              {cityOpen && (
-                <div className="absolute right-0 mt-3 w-44 rounded-2xl border border-paleblue-200 bg-white/95 p-1.5 shadow-lg backdrop-blur-md z-50">
-                  {CITIES.map((city) => (
-                    <button
-                      key={city}
-                      type="button"
-                      onClick={() => {
-                        setSelectedCity(city);
-                        setCityOpen(false);
-                      }}
-                      className={`w-full rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
-                        selectedCity === city
-                          ? 'bg-mint-100 text-pharma-700'
-                          : 'text-navy-900 hover:bg-paleblue-50'
-                      }`}
-                    >
-                      {city}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <span className="h-6 w-px bg-paleblue-200/90" aria-hidden="true" />
-
+          {/* Right Cart Button (Desktop) */}
+          <div className="hidden items-center rounded-full border border-white/80 bg-white/75 p-1.5 shadow-xs backdrop-blur-md md:flex">
             {/* Cart Icon with Green Badge */}
             <Link
               to="/cart"
               aria-label="View Cart"
-              className="relative flex h-8 w-8 items-center justify-center rounded-full text-navy-900 transition-colors hover:bg-mint-100/70 hover:text-pharma-700"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full text-navy-900 transition-colors hover:bg-mint-100/70 hover:text-pharma-700"
             >
               <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               {cartCount > 0 && (
@@ -205,25 +160,6 @@ export default function Navbar() {
                   {cartCount}
                 </span>
               )}
-            </Link>
-
-            {/* Account */}
-            <Link
-              to={accountPath}
-              className="flex items-center gap-2 rounded-full py-0.5 pr-1 transition-opacity hover:opacity-85"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-white shadow-2xs">
-                <User className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[10px] font-medium text-slate-500">
-                  {isCustomer ? 'Hello!' : 'Welcome!'}
-                </span>
-                <span className="inline-flex items-center gap-0.5 text-xs font-bold text-navy-950">
-                  {isCustomer ? user.fullName.split(' ')[0] : 'Sign In'}
-                  <ChevronDown className="h-3 w-3 text-navy-700" aria-hidden="true" />
-                </span>
-              </span>
             </Link>
           </div>
 
