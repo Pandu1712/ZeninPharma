@@ -2,19 +2,24 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Activity,
   ArrowRight,
   Award,
+  Brain,
   Building2,
   Calendar,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Droplets,
   FlaskConical,
   Handshake,
+  HeartHandshake,
   HeartPulse,
   Info,
   Instagram,
   Layers,
+  LayoutGrid,
   Leaf,
   Lock,
   Mail,
@@ -22,9 +27,11 @@ import {
   PackageCheck,
   Pill,
   ShieldCheck,
+  ShieldPlus,
   Star,
   Truck,
   UserCheck,
+  Wind,
 } from 'lucide-react';
 import heroDeliveryImg from '../assets/hero-delivery.jpg';
 import heroAllergicImg from '../assets/hero-allergic-care.jpg';
@@ -38,7 +45,26 @@ import trustCheckout3d from '../assets/trust-checkout-3d.jpg';
 import trustDispatch3d from '../assets/trust-dispatch-3d.jpg';
 import trustCare3d from '../assets/trust-care-3d.jpg';
 import aboutPharmaStudio from '../assets/about-pharma-studio.jpg';
+import catPainKiller3d from '../assets/cat-pain-killer-3d.jpg';
+import catAllergic3d from '../assets/cat-allergic-rhinitis-cold-3d.jpg';
+import catAntibiotics3d from '../assets/cat-anti-biotics-3d.jpg';
+import catAntiUlcerants3d from '../assets/cat-anti-ulcerants-3d.jpg';
+import catHealthSupplements3d from '../assets/cat-health-supplements-3d.jpg';
+import catCortizone3d from '../assets/cat-cortizone-3d.jpg';
+import catGynecology3d from '../assets/cat-gynecology-3d.jpg';
+import catNeuro3d from '../assets/cat-neuro-3d.jpg';
 import zeninLogo from '../assets/zenin-logo.jpg';
+
+const CATEGORY_VISUALS = {
+  'pain-killer': { image: catPainKiller3d, icon: Pill },
+  'allergic-rhinitis-cold': { image: catAllergic3d, icon: Wind },
+  'anti-biotics': { image: catAntibiotics3d, icon: ShieldPlus },
+  'anti-ulcerants': { image: catAntiUlcerants3d, icon: Activity },
+  'health-supplements': { image: catHealthSupplements3d, icon: Leaf },
+  cortizone: { image: catCortizone3d, icon: Droplets },
+  gynecology: { image: catGynecology3d, icon: HeartHandshake },
+  neuro: { image: catNeuro3d, icon: Brain },
+};
 import api from '../services/api.js';
 import { useCategories } from '../hooks/useCatalogue.js';
 import { useToastStore } from '../store/useToastStore.js';
@@ -639,53 +665,133 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured Categories (Real API) */}
-      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="border-l-4 border-pharma-600 pl-4">
-            <Badge tone="mint">Browse by Category</Badge>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
-              Featured Categories
-            </h2>
-            <p className="mt-1 text-sm text-slate-600 lg:whitespace-nowrap">
-              Explore therapeutic sections curated from our 2025 pharmaceutical catalogue.
-            </p>
-          </div>
-          <Link
-            to="/categories"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-paleblue-200 bg-white px-4 py-2 text-xs font-bold text-navy-900 shadow-2xs transition-colors hover:border-pharma-600 hover:bg-mint-50 hover:text-pharma-700"
-          >
-            All Categories <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+      {/* 4. Featured Categories (Animated 3D Showcase Grid - Real API) */}
+      <section className="relative overflow-hidden py-6">
+        {/* Soft mint decorative wave */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-16 w-full opacity-50"
+        >
+          <path
+            fill="#d4f2df"
+            d="M0,45 C320,95 640,5 960,50 C1200,82 1350,35 1440,50 L1440,90 L0,90 Z"
+          />
+        </svg>
 
-        <div className="mt-5">
-          {categoriesLoading ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[1, 2, 3, 4].map((n) => (
-                <Skeleton key={n} className="h-24 w-full rounded-2xl" />
-              ))}
+        <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-pharma-200/80 bg-pharma-100/90 px-3.5 py-1 text-xs font-bold text-pharma-700">
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                Browse by Category
+              </span>
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+                Featured Categories
+              </h2>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 160 10"
+                className="mt-0.5 h-2 w-28 text-pharma-600"
+                fill="none"
+              >
+                <path
+                  d="M2 8 C48 2, 108 2, 158 6"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <p className="mt-1 text-sm text-slate-600 lg:whitespace-nowrap">
+                Explore therapeutic sections curated from our 2025 pharmaceutical catalogue.
+              </p>
             </div>
-          ) : categories.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-mint-200 bg-mint-50/50 p-6 text-center text-sm text-slate-600">
-              Categories will appear here once imported from the Zenin Pharmaceuticals catalogue.
-            </div>
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {categories.slice(0, 8).map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/categories/${cat.slug}`}
-                  className="rounded-2xl border border-paleblue-200 bg-white p-5 transition-colors hover:border-pharma-600 hover:bg-mint-50/40"
-                >
-                  <h3 className="text-base font-bold text-navy-950">{cat.name}</h3>
-                  {cat.description && (
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-500">{cat.description}</p>
-                  )}
-                </Link>
-              ))}
-            </div>
-          )}
+            <Link
+              to="/categories"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-pharma-600/40 bg-white px-5 py-2 text-xs font-bold text-navy-950 shadow-xs transition-colors hover:border-pharma-600 hover:bg-mint-50 hover:text-pharma-700"
+            >
+              All Categories <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-5">
+            {categoriesLoading ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                  <Skeleton key={n} className="h-32 w-full rounded-3xl" />
+                ))}
+              </div>
+            ) : categories.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-mint-200 bg-mint-50/50 p-6 text-center text-sm text-slate-600">
+                Categories will appear here once imported from the Zenin Pharmaceuticals catalogue.
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {categories.slice(0, 8).map((cat, idx) => {
+                  const visual = CATEGORY_VISUALS[cat.slug];
+                  const CatIcon = visual?.icon || Pill;
+                  return (
+                    <motion.div
+                      key={cat.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
+                      whileHover={{ y: -4 }}
+                    >
+                      <Link
+                        to={`/categories/${cat.slug}`}
+                        className="group relative flex h-32 items-center justify-between overflow-hidden rounded-3xl border border-paleblue-200/80 bg-white p-5 shadow-[0_6px_20px_-8px_rgba(12,35,64,0.08)] transition-all hover:border-pharma-500/60 hover:shadow-[0_12px_28px_-10px_rgba(12,35,64,0.14)]"
+                      >
+                        {/* Soft curved mint accent in bottom-right */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -right-6 -bottom-10 h-28 w-44 rounded-tl-[80px] bg-gradient-to-tr from-mint-100/90 to-mint-50/30"
+                        />
+
+                        {/* Left Icon & Category Title */}
+                        <div className="relative z-10 flex max-w-[56%] flex-col justify-between gap-2.5">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-mint-200 bg-mint-50/80 text-pharma-600 shadow-2xs">
+                            <CatIcon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <h3 className="text-[15px] leading-snug font-extrabold text-navy-950 group-hover:text-pharma-700">
+                            {cat.name}
+                          </h3>
+                        </div>
+
+                        {/* Right Animated 3D Illustration */}
+                        {visual?.image && (
+                          <motion.div
+                            aria-hidden="true"
+                            animate={{
+                              y: [0, -5, 0],
+                              rotate: [0, 1.2, 0, -1, 0],
+                              scale: [1, 1.03, 1],
+                            }}
+                            transition={{
+                              duration: 4.2 + (idx % 3) * 0.4,
+                              delay: idx * 0.25,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                            }}
+                            className="relative z-10 flex h-24 w-28 shrink-0 items-center justify-center"
+                          >
+                            <img
+                              src={visual.image}
+                              alt={cat.name}
+                              loading="lazy"
+                              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-108"
+                            />
+                          </motion.div>
+                        )}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
