@@ -190,9 +190,9 @@ export default function HomePage() {
         <div
           onMouseEnter={() => setHeroPaused(true)}
           onMouseLeave={() => setHeroPaused(false)}
-          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:min-h-[calc(100vh-148px)] lg:flex-col lg:justify-between"
+          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:h-[calc(100vh-176px)] lg:min-h-[430px] lg:max-h-[640px] lg:flex-col lg:justify-between"
         >
-          <div className="relative my-auto flex-1 flex items-center px-6 pt-6 pb-4 sm:px-10 sm:pt-8 lg:px-12 lg:py-6">
+          <div className="relative my-auto flex flex-1 items-center px-6 pt-5 pb-3 sm:px-10 lg:px-12 lg:py-3">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.id}
@@ -200,9 +200,9 @@ export default function HomePage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="grid w-full items-center gap-6 lg:grid-cols-12"
+                className="grid w-full items-center gap-5 lg:grid-cols-12"
               >
-                <div className="relative z-10 space-y-4 lg:col-span-7">
+                <div className="relative z-10 space-y-3 lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex -space-x-2">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-mint-100 text-pharma-700">
@@ -229,7 +229,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <h1 className="text-3xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl">
+                  <h1 className="text-3xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-4xl lg:text-[42px]">
                     {currentSlide.titleLine1}
                     <br />
                     {currentSlide.titleLine2}
@@ -262,21 +262,21 @@ export default function HomePage() {
                     <img
                       src={currentSlide.photo}
                       alt={currentSlide.photoAlt}
-                      className="h-56 w-auto rounded-2xl object-cover object-top shadow-lg sm:h-72 lg:h-[330px]"
+                      className="h-48 w-auto rounded-2xl object-cover object-top shadow-lg sm:h-60 lg:h-[265px]"
                     />
                   ) : (
                     <div className="grid w-full max-w-md grid-cols-3 gap-3">
                       {currentSlide.showcaseImages.map((item) => (
                         <div
                           key={item.label}
-                          className="flex flex-col items-center rounded-2xl border border-white/15 bg-white p-2.5 text-center shadow-lg"
+                          className="flex flex-col items-center rounded-2xl border border-white/15 bg-white p-2 text-center shadow-lg"
                         >
                           <img
                             src={item.src}
                             alt={item.alt}
-                            className="h-32 w-full rounded-xl object-contain sm:h-40 lg:h-48"
+                            className="h-28 w-full rounded-xl object-contain sm:h-36 lg:h-40"
                           />
-                          <span className="mt-2 truncate w-full text-[11px] font-bold text-navy-950">
+                          <span className="mt-1.5 w-full truncate text-[11px] font-bold text-navy-950">
                             {item.label}
                           </span>
                         </div>
@@ -299,7 +299,7 @@ export default function HomePage() {
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     activeSlide === idx
-                      ? 'w-7 bg-pharma-400'
+                      ? 'w-7 bg-pharma-500'
                       : 'w-2 bg-white/35 hover:bg-white/60'
                   }`}
                 />
@@ -328,7 +328,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative z-20 px-4 pb-5 sm:px-8 lg:px-12 lg:pb-6">
+          <div className="relative z-20 px-4 pb-3 sm:px-8 lg:px-12 lg:pb-4">
             <form
               onSubmit={handleQuickFilter}
               className="flex flex-col gap-3 rounded-2xl bg-white p-3.5 text-navy-900 shadow-lg lg:flex-row lg:items-center lg:rounded-full lg:px-5 lg:py-2.5"
