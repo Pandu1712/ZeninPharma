@@ -11,6 +11,7 @@
     "build": "npm install --prefix frontend && npm run build --prefix frontend",
     "start": "node backend/src/server.js",
     "db:init": "npm run db:init --prefix backend",
+    "db:migrate": "npm run db:migrate --prefix backend",
     "db:seed": "npm run db:seed --prefix backend",
     "admin:create": "npm run admin:create --prefix backend",
     "check:env": "node scripts/check-env.mjs",
