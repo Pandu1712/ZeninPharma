@@ -9,6 +9,8 @@ import PageMeta from '../components/ui/PageMeta.jsx';
 import ProductCard from '../components/ui/ProductCard.jsx';
 import { ProfileSkeleton } from '../components/ui/Skeleton.jsx';
 import { ErrorState } from '../components/ui/StateFeedback.jsx';
+import marblePodium from '../assets/stage-marble-podium.png';
+import leavesLeft from '../assets/stage-leaves-left.png';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
@@ -45,7 +47,8 @@ export default function ProductDetailPage() {
       : product.imageUrl
         ? [{ id: 'primary', imageUrl: product.imageUrl, altText: product.name }]
         : [];
-  const activeImg = gallery[selectedImage]?.imageUrl || null;
+  const rawActiveImg = gallery[selectedImage]?.imageUrl || null;
+  const activeImg = rawActiveImg ? rawActiveImg.replace(/\.jpg$/i, '.png') : null;
 
   const activePrice = selectedVariant?.sellingPrice ?? product.sellingPrice ?? product.mrp;
   const activeMrp = selectedVariant?.mrp ?? product.mrp;
@@ -100,17 +103,39 @@ export default function ProductDetailPage() {
       </Link>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
-        {/* Image Gallery */}
+        {/* Image Gallery with 3D Marble Podium Stage, Leaves & Grounding Shadows */}
         <div className="space-y-3 lg:col-span-5">
-          <div className="flex aspect-square items-center justify-center rounded-3xl border border-paleblue-200 bg-paleblue-50/50 p-8">
+          <div className="group relative flex aspect-square items-end justify-center overflow-hidden rounded-3xl border border-mint-200/90 bg-white px-6 pb-24 pt-8 shadow-[0_10px_32px_-12px_rgba(12,35,64,0.12)]">
+            {/* Soft botanical corner tint */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#eef7f1] to-transparent"
+            />
+
+            {/* Fresh botanical green leaves peeking from behind left edge of stage */}
+            <img
+              src={leavesLeft}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[82px] left-5 z-0 h-24 w-auto select-none object-contain opacity-95 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105"
+            />
+
+            {/* 3D White Carrara Marble Cylindrical Podium Stage */}
+            <img
+              src={marblePodium}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-8 left-0 z-[1] mx-auto w-[92%] select-none object-contain"
+            />
+
             {activeImg ? (
               <img
                 src={activeImg}
                 alt={product.name}
-                className="max-h-80 w-auto object-contain"
+                className="relative z-10 max-h-68 w-auto max-w-[90%] object-contain transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-105"
               />
             ) : (
-              <Pill className="h-24 w-24 text-navy-700/30" aria-hidden="true" />
+              <Pill className="relative z-10 mb-14 h-24 w-24 text-navy-700/30" aria-hidden="true" />
             )}
           </div>
 
@@ -126,7 +151,7 @@ export default function ProductDetailPage() {
                   }`}
                 >
                   <img
-                    src={img.imageUrl}
+                    src={(img.imageUrl || '').replace(/\.jpg$/i, '.png')}
                     alt={img.altText || product.name}
                     className="h-full w-full object-contain"
                   />

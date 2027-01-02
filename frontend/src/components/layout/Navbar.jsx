@@ -72,7 +72,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 lg:px-6">
-      <div className="relative mx-auto max-w-[1920px] rounded-2xl border border-paleblue-200/80 bg-white/80 shadow-[0_8px_30px_rgba(12,35,64,0.08)] backdrop-blur-xl">
+      <div className="relative mx-auto max-w-[1920px] rounded-2xl border border-paleblue-200/80 bg-white/80 shadow-[0_8px_30px_rgba(12,35,64,0.08)] backdrop-blur-sm">
         {/* Soft Frosted Medicine Background Layer */}
         <div
           aria-hidden="true"
@@ -81,9 +81,9 @@ export default function Navbar() {
           <img
             src={navbarPharmaBg}
             alt=""
-            className="h-full w-full object-cover object-center opacity-55"
+            className="h-full w-full object-cover object-center opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-mint-50/75 via-white/70 to-paleblue-50/75 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-mint-50/40 via-white/30 to-paleblue-50/40 backdrop-blur-[1px]" />
         </div>
 
         {/* Main Header Row */}

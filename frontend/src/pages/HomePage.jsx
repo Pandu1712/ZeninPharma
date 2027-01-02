@@ -139,6 +139,9 @@ const HERO_SLIDES = [
     type: 'photo',
     photo: heroDeliveryImg,
     photoAlt: 'Zenin Pharmaceuticals delivery specialist holding a care parcel',
+    accentGlow: 'from-pharma-500/40 via-sky-400/25 to-emerald-400/35',
+    topPill: { label: 'Live Order Tracking', tone: 'text-pharma-700', dot: 'bg-pharma-500' },
+    bottomPill: { label: 'Tamper-Evident Packaging', tone: 'text-navy-900', icon: ShieldCheck },
   },
   {
     id: 'range',
@@ -170,6 +173,9 @@ const HERO_SLIDES = [
     type: 'photo',
     photo: heroAllergicImg,
     photoAlt: 'Zenin Pharmaceuticals Allergic Rhinitis, Sneezing and Congestion Care',
+    accentGlow: 'from-sky-400/40 via-teal-300/25 to-pharma-500/35',
+    topPill: { label: 'Allergy & Cold Relief', tone: 'text-sky-700', dot: 'bg-sky-500' },
+    bottomPill: { label: 'Trusted Daily Formulations', tone: 'text-navy-900', icon: Wind },
   },
   {
     id: 'gynecology',
@@ -184,6 +190,9 @@ const HERO_SLIDES = [
     type: 'photo',
     photo: heroGynecologyImg,
     photoAlt: 'Zenin Pharmaceuticals Gynecology and Maternal Care',
+    accentGlow: 'from-rose-400/45 via-pink-300/30 to-amber-300/30',
+    topPill: { label: "Women's Health Care", tone: 'text-rose-700', dot: 'bg-rose-500' },
+    bottomPill: { label: 'Prenatal & Maternal Wellness', tone: 'text-navy-900', icon: HeartPulse },
   },
 ];
 
@@ -316,11 +325,64 @@ export default function HomePage() {
 
                 <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
                   {currentSlide.type === 'photo' ? (
-                    <img
-                      src={currentSlide.photo}
-                      alt={currentSlide.photoAlt}
-                      className="h-48 w-auto rounded-2xl object-cover object-top shadow-lg sm:h-60 lg:h-[265px]"
-                    />
+                    <motion.div
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+                      className="relative"
+                    >
+                      {/* Soft luminous ambient halo behind the hero showcase card */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute -inset-4 rounded-[34px] bg-gradient-to-tr opacity-75 blur-2xl ${
+                          currentSlide.accentGlow || 'from-pharma-500/35 via-sky-400/20 to-emerald-400/30'
+                        }`}
+                      />
+
+                      {/* Frosted Glass Premium Frame */}
+                      <div className="relative rounded-[26px] border border-white/30 bg-white/12 p-2 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.58)] backdrop-blur-md">
+                        <div className="relative overflow-hidden rounded-[20px] ring-1 ring-white/40">
+                          <img
+                            src={currentSlide.photo}
+                            alt={currentSlide.photoAlt}
+                            className="h-48 w-auto object-cover object-top sm:h-60 lg:h-[268px]"
+                          />
+                          {/* Subtle glossy diagonal rim sheen */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/10 via-transparent to-white/15"
+                          />
+                        </div>
+
+                        {/* Floating Top-Left Glass Pill Badge */}
+                        {currentSlide.topPill && (
+                          <div className="hidden items-center gap-1.5 rounded-full border border-white/80 bg-white/95 px-3 py-1 text-[11px] font-bold shadow-lg backdrop-blur-sm sm:flex sm:absolute sm:-top-3 sm:-left-4">
+                            <span
+                              aria-hidden="true"
+                              className={`h-2 w-2 rounded-full ${currentSlide.topPill.dot} animate-pulse`}
+                            />
+                            <span className={currentSlide.topPill.tone}>
+                              {currentSlide.topPill.label}
+                            </span>
+                          </div>
+                        )}
+
+                        {/* Floating Bottom-Right Glass Pill Badge */}
+                        {currentSlide.bottomPill && (() => {
+                          const PillIcon = currentSlide.bottomPill.icon;
+                          return (
+                            <div className="hidden items-center gap-1.5 rounded-full border border-white/80 bg-white/95 px-3 py-1 text-[11px] font-bold shadow-lg backdrop-blur-sm sm:flex sm:absolute sm:-right-3 sm:-bottom-3">
+                              <PillIcon
+                                className="h-3.5 w-3.5 text-pharma-600"
+                                aria-hidden="true"
+                              />
+                              <span className={currentSlide.bottomPill.tone}>
+                                {currentSlide.bottomPill.label}
+                              </span>
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    </motion.div>
                   ) : (
                     <div className="grid w-full max-w-md grid-cols-3 gap-3">
                       {currentSlide.showcaseImages.map((item) => (
