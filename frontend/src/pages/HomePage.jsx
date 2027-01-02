@@ -730,62 +730,59 @@ export default function HomePage() {
       </div>
 
       {/* 6. Why Choose Zenin */}
-      <section className="border-t border-paleblue-100 bg-gradient-to-br from-mint-50/90 via-[#f4faf5] to-mint-100/70 py-8">
+      <section className="border-t border-paleblue-100 bg-gradient-to-br from-mint-50/90 via-[#f4faf5] to-mint-100/70 py-5">
         <div className="mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="grid items-stretch gap-4 lg:grid-cols-12">
             {/* Left Intro + Herbal Mortar */}
             <div className="flex flex-col justify-between lg:col-span-4">
-              <div className="space-y-3 text-left">
+              <div className="space-y-2 text-left">
                 <img
                   src={zeninLogo}
                   alt="Zenin Pharmaceuticals"
-                  className="h-12 w-auto object-contain mix-blend-multiply"
+                  className="h-10 w-auto object-contain mix-blend-multiply"
                 />
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-pharma-100 px-3.5 py-1 text-xs font-bold text-pharma-700">
-                    <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-pharma-100 px-3 py-0.5 text-[11px] font-bold text-pharma-700">
+                    <Leaf className="h-3 w-3" aria-hidden="true" />
                     Why Choose Zenin
                   </span>
                 </div>
-                <h2 className="text-2xl leading-tight font-extrabold tracking-tight text-navy-950 sm:text-3xl">
+                <h2 className="text-xl leading-tight font-extrabold tracking-tight text-navy-950 sm:text-2xl">
                   Designed Around Clarity, Safety &amp; Calm
                 </h2>
-                <div className="h-1 w-10 rounded-full bg-pharma-600" />
-                <p className="text-sm leading-relaxed text-slate-600">
+                <div className="h-[3px] w-9 rounded-full bg-pharma-600" />
+                <p className="text-xs leading-relaxed text-slate-600 sm:text-[13px]">
                   Quality-assured formulations, controlled packaging, and transparent product
                   details.
                 </p>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl">
+              <div className="mt-3 overflow-hidden rounded-2xl">
                 <img
                   src={whyHerbalMortarImg}
                   alt="Herbal mortar and pestle with tablet and capsule"
-                  className="h-44 w-full object-cover mix-blend-multiply sm:h-48"
+                  className="h-36 w-full object-cover mix-blend-multiply sm:h-40"
                 />
               </div>
             </div>
 
             {/* Right Visual Grid */}
-            <div className="flex flex-col gap-4 lg:col-span-8">
+            <div className="flex flex-col gap-3 lg:col-span-8">
               {/* Top Wide Banyan Card */}
               <article className="relative overflow-hidden rounded-3xl border border-pharma-200/70 shadow-sm">
                 <img
                   src={whyBanyanTreeImg}
                   alt="Ancient banyan tree representing Zenin strength and care"
-                  className="h-60 w-full object-cover object-center sm:h-64"
+                  className="h-44 w-full object-cover object-center sm:h-48"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#2c6b1f]/75 to-[#1f591a]/95" />
-                <div className="relative z-10 flex h-full flex-col justify-center p-6 text-white sm:absolute sm:inset-y-0 sm:right-0 sm:w-[46%] sm:p-7">
-                  <div className="hidden" />
-                </div>
-                <div className="bg-[#235d1c] p-6 text-white sm:absolute sm:inset-y-0 sm:right-0 sm:flex sm:w-[46%] sm:flex-col sm:justify-center sm:bg-transparent sm:p-7">
-                  <Leaf className="h-6 w-6 text-mint-100" aria-hidden="true" />
-                  <h3 className="mt-2.5 text-xl font-extrabold leading-snug text-white">
+                <div className="bg-[#235d1c] p-5 text-white sm:absolute sm:inset-y-0 sm:right-0 sm:flex sm:w-[46%] sm:flex-col sm:justify-center sm:bg-transparent sm:p-5">
+                  <Leaf className="h-5 w-5 text-mint-100" aria-hidden="true" />
+                  <h3 className="mt-2 text-lg font-extrabold leading-snug text-white sm:text-xl">
                     Rooted in Trust &amp; Nature
                   </h3>
-                  <div className="my-2.5 h-0.5 w-10 rounded-full bg-white/70" />
-                  <p className="text-xs leading-relaxed text-white/90 sm:text-[13px]">
+                  <div className="my-2 h-0.5 w-9 rounded-full bg-white/70" />
+                  <p className="text-xs leading-relaxed text-white/90">
                     Guided by our banyan-inspired heritage of strength and care, every formulation
                     is handled with precision and integrity.
                   </p>
@@ -793,21 +790,21 @@ export default function HomePage() {
               </article>
 
               {/* Bottom Two Split Photo Cards */}
-              <div className="grid flex-1 gap-4 md:grid-cols-2">
+              <div className="grid flex-1 gap-3 md:grid-cols-2">
                 <article className="grid overflow-hidden rounded-3xl border border-paleblue-200 bg-white shadow-xs sm:grid-cols-12">
                   <div className="sm:col-span-5">
                     <img
                       src={whyPackagingLineImg}
                       alt="Controlled pharmaceutical packaging line"
-                      className="h-44 w-full object-cover sm:h-full"
+                      className="h-36 w-full object-cover sm:h-full"
                     />
                   </div>
-                  <div className="flex flex-col justify-center p-5 sm:col-span-7">
-                    <PackageCheck className="h-6 w-6 text-navy-900" aria-hidden="true" />
-                    <h3 className="mt-2.5 text-base font-extrabold leading-snug text-navy-950">
+                  <div className="flex flex-col justify-center p-4 sm:col-span-7">
+                    <PackageCheck className="h-5 w-5 text-navy-900" aria-hidden="true" />
+                    <h3 className="mt-2 text-[15px] font-extrabold leading-snug text-navy-950">
                       Controlled Storage &amp; Packaging
                     </h3>
-                    <div className="my-2 h-0.5 w-8 rounded-full bg-pharma-600" />
+                    <div className="my-1.5 h-0.5 w-8 rounded-full bg-pharma-600" />
                     <p className="text-xs leading-relaxed text-slate-600">
                       Clean, tamper-evident packaging designed to protect product stability from our
                       facility to your home.
@@ -820,15 +817,15 @@ export default function HomePage() {
                     <img
                       src={whyAuthenticBoxImg}
                       alt="Pharmacist inspecting authentic medicine box"
-                      className="h-44 w-full object-cover sm:h-full"
+                      className="h-36 w-full object-cover sm:h-full"
                     />
                   </div>
-                  <div className="flex flex-col justify-center p-5 sm:col-span-7">
-                    <Info className="h-6 w-6 text-navy-900" aria-hidden="true" />
-                    <h3 className="mt-2.5 text-base font-extrabold leading-snug text-navy-950">
+                  <div className="flex flex-col justify-center p-4 sm:col-span-7">
+                    <Info className="h-5 w-5 text-navy-900" aria-hidden="true" />
+                    <h3 className="mt-2 text-[15px] font-extrabold leading-snug text-navy-950">
                       Authentic Product Information
                     </h3>
-                    <div className="my-2 h-0.5 w-8 rounded-full bg-pharma-600" />
+                    <div className="my-1.5 h-0.5 w-8 rounded-full bg-pharma-600" />
                     <p className="text-xs leading-relaxed text-slate-600">
                       Accurate compositions, pack sizes, and transparent stock availability—never
                       guesswork.
