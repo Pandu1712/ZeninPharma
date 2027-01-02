@@ -742,7 +742,7 @@ export default function HomePage() {
                     >
                       <Link
                         to={`/categories/${cat.slug}`}
-                        className="group relative flex h-32 items-center justify-between overflow-hidden rounded-3xl border border-paleblue-200/80 bg-white p-5 shadow-[0_6px_20px_-8px_rgba(12,35,64,0.08)] transition-all hover:border-pharma-500/60 hover:shadow-[0_12px_28px_-10px_rgba(12,35,64,0.14)]"
+                        className="group relative flex h-28 items-center justify-between overflow-hidden rounded-3xl border border-paleblue-200/80 bg-white p-4 shadow-[0_6px_20px_-8px_rgba(12,35,64,0.08)] transition-all hover:border-pharma-500/60 hover:shadow-[0_12px_28px_-10px_rgba(12,35,64,0.14)]"
                       >
                         {/* Soft curved mint accent in bottom-right */}
                         <span
@@ -775,7 +775,7 @@ export default function HomePage() {
                               repeat: Infinity,
                               ease: 'easeInOut',
                             }}
-                            className="relative z-10 flex h-28 w-32 shrink-0 items-center justify-center"
+                            className="relative z-10 flex h-20 w-24 shrink-0 items-center justify-center"
                           >
                             <img
                               src={visual.image}
