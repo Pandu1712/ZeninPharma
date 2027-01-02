@@ -1035,35 +1035,68 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-mint-200 bg-mint-50/70 p-6 sm:p-8 lg:col-span-5">
-            <div>
-              <Badge tone="mint">Connect With Zenin</Badge>
-              <h2 className="mt-3 text-xl font-extrabold text-navy-950">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy-800/60 bg-gradient-to-br from-[#0c1d33] via-[#102642] to-[#0a1a2e] p-6 text-white shadow-[0_18px_40px_-14px_rgba(12,35,64,0.38)] sm:p-8 lg:col-span-5">
+            {/* Soft ambient corner glows */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[#25D366]/18 blur-3xl"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-14 -left-10 h-40 w-40 rounded-full bg-pink-500/18 blur-3xl"
+            />
+
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/15 px-3.5 py-1 text-xs font-bold text-emerald-300">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-pulse" />
+                Connect With Zenin
+              </span>
+              <h2 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                 Quick Care &amp; Community
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+              <div className="my-2.5 h-[3px] w-10 rounded-full bg-[#25D366]" />
+              <p className="text-sm leading-relaxed text-slate-300">
                 Reach our support desk on WhatsApp or follow our wellness updates on Instagram.
               </p>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="relative z-10 mt-6 flex flex-wrap items-center gap-3">
+              {/* Official WhatsApp Pill Button */}
               <a
                 href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER || '919000000000'}?text=${encodeURIComponent('Hello Zenin Pharmaceuticals, I would like to connect with Care Support.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-2xl bg-pharma-600 px-4 py-3 text-xs font-bold text-white transition-colors hover:bg-pharma-700"
+                className="inline-flex flex-1 min-w-[148px] items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_-6px_rgba(37,211,102,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:shadow-[0_12px_24px_-6px_rgba(37,211,102,0.65)]"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp Care
+                <svg
+                  viewBox="0 0 32 32"
+                  className="h-5 w-5 shrink-0 fill-white"
+                  aria-hidden="true"
+                >
+                  <path d="M16.002 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.256.59 4.46 1.71 6.4L3.2 28.8l6.58-1.724a12.74 12.74 0 0 0 6.222 1.61h.005c7.068 0 12.793-5.73 12.793-12.8 0-3.418-1.33-6.632-3.748-9.05A12.71 12.71 0 0 0 16.002 3.2zm0 23.33h-.004a10.6 10.6 0 0 1-5.405-1.48l-.388-.23-3.904 1.024 1.042-3.806-.252-.4a10.58 10.58 0 0 1-1.622-5.638c0-5.85 4.762-10.61 10.617-10.61 2.835 0 5.5 1.104 7.503 3.11a10.54 10.54 0 0 1 3.106 7.505c0 5.85-4.762 10.61-10.61 10.61zm5.82-7.95c-.32-.16-1.89-.93-2.182-1.038-.293-.106-.506-.16-.72.16-.213.32-.825 1.038-1.01 1.25-.187.213-.373.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.847-1.592-1.893-1.78-2.213-.186-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.186.213-.32.32-.533.106-.213.053-.4-.027-.56-.08-.16-.72-1.73-.986-2.37-.26-.623-.523-.538-.72-.548-.186-.01-.4-.012-.613-.012-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.667 0 1.573 1.147 3.093 1.307 3.307.16.213 2.256 3.445 5.465 4.83.763.33 1.359.527 1.823.675.766.244 1.464.21 2.015.127.615-.092 1.89-.773 2.156-1.52.266-.747.266-1.387.186-1.52-.08-.133-.293-.213-.613-.373z" />
+                </svg>
+                <span>WhatsApp</span>
               </a>
+
+              {/* Official Instagram Pill Button */}
               <a
                 href={import.meta.env.VITE_INSTAGRAM_URL || 'https://instagram.com/zeninpharma'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-2xl border border-navy-200 bg-white px-4 py-3 text-xs font-bold text-navy-900 transition-colors hover:bg-paleblue-50"
+                className="inline-flex flex-1 min-w-[148px] items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/15 px-5 py-3 text-sm font-extrabold text-white shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/22"
               >
-                <Instagram className="h-4 w-4 text-rose-500" aria-hidden="true" />
-                Instagram
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] shadow-xs">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 fill-none stroke-white stroke-[2.2]"
+                    aria-hidden="true"
+                  >
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+                    <circle cx="12" cy="12" r="3.8" />
+                    <circle cx="17.2" cy="6.8" r="1" className="fill-white stroke-none" />
+                  </svg>
+                </span>
+                <span>Instagram</span>
               </a>
             </div>
           </div>
