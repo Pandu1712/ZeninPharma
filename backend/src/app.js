@@ -108,8 +108,11 @@ app.use('/api', notFoundHandler);
 // Serve built React frontend in production (monorepo Hostinger deployment)
 if (fs.existsSync(path.join(clientDistPath, 'index.html'))) {
   app.use(express.static(clientDistPath, { maxAge: '7d', index: false }));
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/assets/') || req.path.startsWith('/products/')) {
+      return next();
+    }
+    return res.sendFile(path.join(clientDistPath, 'index.html'));
   });
 }
 
