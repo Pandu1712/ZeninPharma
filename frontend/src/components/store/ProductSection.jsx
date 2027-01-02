@@ -70,7 +70,7 @@ export default function ProductSection({
         className="pointer-events-none absolute right-3 bottom-0 z-[2] hidden w-28 select-none object-contain drop-shadow-[0_6px_10px_rgba(12,35,64,0.14)] sm:block md:w-36 lg:right-8 lg:w-40"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           {badge && (

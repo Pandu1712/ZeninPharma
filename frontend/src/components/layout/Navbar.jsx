@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ChevronDown,
+  Heart,
   Home,
   MapPin,
   Menu,
@@ -18,7 +19,7 @@ import {
 } from 'lucide-react';
 import zeninLogo from '../../assets/zenin-logo.jpg';
 import navbarPharmaBg from '../../assets/navbar-pharma-bg.jpg';
-import { useCart } from '../../hooks/useCartWishlist.js';
+import { useCart, useWishlist } from '../../hooks/useCartWishlist.js';
 import { STAFF_ROLES, useAuthStore } from '../../store/useAuthStore.js';
 import { useGuestCartStore } from '../../store/useGuestCartStore.js';
 import { useUiStore } from '../../store/useUiStore.js';
@@ -142,7 +143,9 @@ export default function Navbar() {
   const { selectedCity, setSelectedCity } = useUiStore();
   const user = useAuthStore((s) => s.user);
   const { data: serverCart } = useCart();
+  const { data: wishlist = [] } = useWishlist();
   const guestItems = useGuestCartStore((s) => s.items);
+  const savedCount = user ? wishlist.length : 0;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -166,7 +169,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 lg:px-6">
-      <div className="relative mx-auto max-w-[1920px] rounded-2xl border border-paleblue-200/80 bg-white/80 shadow-[0_8px_30px_rgba(12,35,64,0.08)] backdrop-blur-sm">
+      <div className="relative w-full rounded-2xl border border-paleblue-200/80 bg-white/80 shadow-[0_8px_30px_rgba(12,35,64,0.08)] backdrop-blur-sm">
         {/* Soft Frosted Medicine Background Layer */}
         <div
           aria-hidden="true"
@@ -240,12 +243,30 @@ export default function Navbar() {
             </button>
           </form>
 
-          {/* Right Cart Button (Desktop) */}
-          <div className="hidden items-center rounded-full border border-white/90 bg-white/85 p-1 shadow-[0_6px_18px_-6px_rgba(12,35,64,0.18)] backdrop-blur-md md:flex">
-            {/* Realistic 3D Cart Icon with Green Badge */}
+          {/* Right Saved & Cart Pill (Desktop) */}
+          <div className="hidden items-center gap-1 rounded-full border border-white/90 bg-white/85 p-1 shadow-[0_6px_18px_-6px_rgba(12,35,64,0.18)] backdrop-blur-md md:flex">
+            {/* Saved / Wishlist Heart Button */}
+            <Link
+              to="/wishlist"
+              aria-label="Saved Items"
+              title="Saved Items"
+              className="group relative flex h-11 w-11 items-center justify-center rounded-full text-navy-900 transition-all duration-200 hover:scale-105 hover:bg-rose-50 hover:text-rose-600"
+            >
+              <Heart className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+              {savedCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-rose-500 px-1 text-[10px] font-extrabold text-white shadow-sm">
+                  {savedCount}
+                </span>
+              )}
+            </Link>
+
+            <span className="h-5 w-px bg-paleblue-200" aria-hidden="true" />
+
+            {/* Realistic 3D Cart Icon with Count Badge */}
             <Link
               to="/cart"
               aria-label="View Cart"
+              title="View Cart"
               className="group relative flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-108 hover:bg-mint-50"
             >
               <Cart3DIcon className="h-8 w-8 drop-shadow-[0_3px_4px_rgba(12,35,64,0.22)] transition-transform duration-200 group-hover:-rotate-3" />
@@ -279,6 +300,18 @@ export default function Navbar() {
                 <Search className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
+            <Link
+              to="/wishlist"
+              aria-label="Saved Items"
+              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/85 text-navy-900 shadow-xs hover:text-rose-600"
+            >
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              {savedCount > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-rose-500 px-1 text-[9px] font-extrabold text-white">
+                  {savedCount}
+                </span>
+              )}
+            </Link>
             <Link
               to="/cart"
               aria-label="Cart"

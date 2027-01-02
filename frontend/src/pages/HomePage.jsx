@@ -256,9 +256,9 @@ export default function HomePage() {
         <div
           onMouseEnter={() => setHeroPaused(true)}
           onMouseLeave={() => setHeroPaused(false)}
-          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:h-[calc(100dvh-172px)] lg:min-h-[390px] lg:max-h-[600px] lg:flex-col lg:justify-between"
+          className="relative w-full overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:h-[calc(100dvh-178px)] lg:min-h-[410px] lg:max-h-[590px] lg:flex-col lg:justify-between"
         >
-          <div className="relative my-auto flex flex-1 items-center px-6 pt-4 pb-2 sm:px-10 lg:px-12 lg:py-2">
+          <div className="relative my-auto flex flex-1 items-center px-6 pt-5 pb-1 sm:px-10 lg:px-12 lg:py-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.id}
@@ -328,7 +328,7 @@ export default function HomePage() {
                     <motion.div
                       animate={{ y: [0, -6, 0] }}
                       transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="relative w-full max-w-[560px]"
+                      className="relative w-full max-w-[490px]"
                     >
                       {/* Soft luminous ambient halo behind the hero showcase card */}
                       <div
@@ -339,8 +339,8 @@ export default function HomePage() {
                       />
 
                       {/* Frosted Glass Premium Frame */}
-                      <div className="relative w-full rounded-[26px] border border-white/30 bg-white/12 p-2 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.58)] backdrop-blur-md">
-                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-[#0c2344] ring-1 ring-white/40">
+                      <div className="relative w-full rounded-[24px] border border-white/30 bg-white/12 p-1.5 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.58)] backdrop-blur-md">
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-[#0c2344] ring-1 ring-white/40">
                           <img
                             src={currentSlide.photo}
                             alt={currentSlide.photoAlt}
@@ -519,7 +519,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Company Highlights Strip (Animated 3D Showcase Cards) */}
-      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_CARDS.map((card, idx) => {
             const Icon = card.icon;
@@ -582,7 +582,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Zenin Company Introduction */}
-      <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-mint-200/80 bg-gradient-to-r from-[#f4fbf6] via-white to-[#eef7f1] shadow-[0_10px_32px_-12px_rgba(12,35,64,0.08)]">
           {/* Decorative soft green wave background */}
           <svg
@@ -742,7 +742,7 @@ export default function HomePage() {
           />
         </svg>
 
-        <div className="relative z-10 mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-pharma-200/80 bg-pharma-100/90 px-3.5 py-1 text-xs font-bold text-pharma-700">
@@ -899,7 +899,7 @@ export default function HomePage() {
 
       {/* 6. Why Choose Zenin */}
       <section className="border-t border-paleblue-100 bg-gradient-to-br from-mint-50/90 via-[#f4faf5] to-mint-100/70 py-5">
-        <div className="mx-auto max-w-[1920px] px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid items-stretch gap-4 lg:grid-cols-12">
             {/* Left Intro + Herbal Mortar */}
             <div className="flex flex-col justify-between lg:col-span-4">
@@ -1008,7 +1008,7 @@ export default function HomePage() {
 
       {/* 7. Distribution Information + Social (Instagram & WhatsApp) */}
       <section className="border-t border-paleblue-100 bg-paleblue-50/50 py-6">
-        <div className="mx-auto grid max-w-[1920px] gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid w-full gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="rounded-3xl border border-paleblue-200 bg-white p-6 sm:p-8 lg:col-span-7">
             <div className="flex items-center gap-2.5">
               <Building2 className="h-5 w-5 text-navy-900" aria-hidden="true" />
@@ -1104,7 +1104,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Newsletter Section */}
-      <section className="mx-auto max-w-[1920px] px-4 py-6 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-navy-900 px-6 py-8 text-white sm:px-10 lg:flex-row lg:items-center">
           <div className="text-left">
             <h2 className="text-xl font-extrabold sm:text-2xl">

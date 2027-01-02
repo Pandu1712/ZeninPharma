@@ -10,7 +10,7 @@ export default function CategoriesPage() {
   const { data: categories = [], isLoading, isError, refetch } = useCategories();
 
   return (
-    <div className="mx-auto max-w-[1920px] px-4 py-10 sm:px-6 lg:px-8">
+    <div className="w-full px-4 py-10 sm:px-6 lg:px-8">
       <PageMeta
         title="Product Categories"
         description="Explore Zenin Pharmaceuticals product categories."

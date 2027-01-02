@@ -16,7 +16,7 @@ export default function WishlistPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="mx-auto max-w-[1920px] px-4 py-10 sm:px-6 lg:px-8">
+    <div className="w-full px-4 py-10 sm:px-6 lg:px-8">
       <PageMeta title="Wishlist" description="Your saved Zenin Pharmaceuticals products." />
       <Badge tone="blush">Saved Items</Badge>
       <h1 className="mt-2.5 text-2xl font-extrabold text-navy-950 sm:text-3xl">My Wishlist</h1>

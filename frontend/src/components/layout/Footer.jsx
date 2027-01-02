@@ -74,7 +74,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t-4 border-pharma-500 bg-[#0c2344] text-slate-200">
-      <div className="mx-auto max-w-[1920px] px-4 pt-8 pb-6 sm:px-6 lg:px-10">
+      <div className="w-full px-4 pt-8 pb-6 sm:px-6 lg:px-10">
         {/* Top Trust Assurance Strip */}
         <div className="grid gap-3 border-b border-white/10 pb-7 sm:grid-cols-3">
           <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
