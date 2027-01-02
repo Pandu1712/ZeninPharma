@@ -32,7 +32,13 @@ import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const clientDistPath = path.resolve(__dirname, '../../frontend/dist');
+const candidateDistPaths = [
+  path.resolve(__dirname, '../../frontend/dist'),
+  path.resolve(process.cwd(), 'frontend/dist'),
+];
+const clientDistPath =
+  candidateDistPaths.find((p) => fs.existsSync(path.join(p, 'index.html'))) ||
+  candidateDistPaths[0];
 
 const app = express();
 
