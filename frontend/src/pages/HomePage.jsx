@@ -3,18 +3,24 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  Award,
   Building2,
+  Calendar,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  FlaskConical,
+  Handshake,
   HeartPulse,
   Info,
   Instagram,
+  Layers,
   Leaf,
   Lock,
   Mail,
   MessageCircle,
   PackageCheck,
+  Pill,
   ShieldCheck,
   Star,
   Truck,
@@ -27,6 +33,11 @@ import whyBanyanTreeImg from '../assets/why-banyan-tree.jpg';
 import whyHerbalMortarImg from '../assets/why-herbal-mortar.jpg';
 import whyPackagingLineImg from '../assets/why-packaging-line.jpg';
 import whyAuthenticBoxImg from '../assets/why-authentic-box.jpg';
+import trustQuality3d from '../assets/trust-quality-3d.jpg';
+import trustCheckout3d from '../assets/trust-checkout-3d.jpg';
+import trustDispatch3d from '../assets/trust-dispatch-3d.jpg';
+import trustCare3d from '../assets/trust-care-3d.jpg';
+import aboutPharmaStudio from '../assets/about-pharma-studio.jpg';
 import zeninLogo from '../assets/zenin-logo.jpg';
 import api from '../services/api.js';
 import { useCategories } from '../hooks/useCatalogue.js';
@@ -42,29 +53,49 @@ const TRUST_CARDS = [
     icon: ShieldCheck,
     title: 'Quality Assured',
     desc: 'Verified sourcing and batch-tracked care standards.',
-    bg: 'bg-mint-50 border-mint-200',
+    cardBg: 'bg-gradient-to-br from-[#effaf3] via-[#f5fcf7] to-[#d5f2df]',
+    waveBg: 'bg-[#ccebd7]/55',
+    accentBar: 'bg-pharma-600',
     iconColor: 'text-pharma-600',
+    image: trustQuality3d,
+    imageAlt: '3D quality-assured medicine bottle and shield',
+    floatDelay: 0,
   },
   {
     icon: Lock,
     title: 'Secure Checkout',
     desc: 'Protected payments & encrypted customer sessions.',
-    bg: 'bg-paleblue-50 border-paleblue-200',
-    iconColor: 'text-navy-900',
+    cardBg: 'bg-gradient-to-br from-[#f2f7fd] via-[#f7faff] to-[#d4e7fc]',
+    waveBg: 'bg-[#c5def8]/55',
+    accentBar: 'bg-[#1a56b0]',
+    iconColor: 'text-[#1a56b0]',
+    image: trustCheckout3d,
+    imageAlt: '3D smartphone checkout and security padlock',
+    floatDelay: 0.4,
   },
   {
     icon: Truck,
     title: 'Tracked Dispatch',
     desc: 'Reliable doorstep delivery with live shipment status.',
-    bg: 'bg-cream-50 border-amber-200/70',
-    iconColor: 'text-amber-700',
+    cardBg: 'bg-gradient-to-br from-[#fffaf0] via-[#fffdf7] to-[#fae7be]',
+    waveBg: 'bg-[#f4dca8]/55',
+    accentBar: 'bg-amber-600',
+    iconColor: 'text-amber-600',
+    image: trustDispatch3d,
+    imageAlt: '3D delivery parcels and live location pin',
+    floatDelay: 0.8,
   },
   {
     icon: HeartPulse,
     title: 'Patient-First Care',
     desc: 'Thoughtful guidance and responsive support team.',
-    bg: 'bg-blush-50 border-rose-200/70',
-    iconColor: 'text-rose-600',
+    cardBg: 'bg-gradient-to-br from-[#fdf3f6] via-[#fff7f9] to-[#f8d8e4]',
+    waveBg: 'bg-[#f1cad9]/55',
+    accentBar: 'bg-rose-500',
+    iconColor: 'text-rose-500',
+    image: trustCare3d,
+    imageAlt: '3D stethoscope, heart and wellness plant',
+    floatDelay: 1.2,
   },
 ];
 
@@ -399,19 +430,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Company Highlights Strip */}
+      {/* 2. Company Highlights Strip (Animated 3D Showcase Cards) */}
       <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_CARDS.map((card) => {
+          {TRUST_CARDS.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <div key={card.title} className={`rounded-2xl border p-5 ${card.bg}`}>
-                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-xs">
-                  <Icon className={`h-5 w-5 ${card.iconColor}`} aria-hidden="true" />
+              <motion.article
+                key={card.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
+                whileHover={{ y: -4 }}
+                className={`group relative flex min-h-[205px] flex-col justify-between overflow-hidden rounded-3xl border-2 border-white p-5 shadow-[0_10px_28px_-10px_rgba(12,35,64,0.12)] ${card.cardBg}`}
+              >
+                {/* Soft pastel decorative corner wave */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full blur-2xl ${card.waveBg}`}
+                />
+
+                {/* Top Icon & Copy */}
+                <div className="relative z-10 max-w-[60%]">
+                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm">
+                    <Icon className={`h-5 w-5 ${card.iconColor}`} aria-hidden="true" />
+                  </div>
+                  <h2 className="text-lg font-extrabold tracking-tight text-navy-950">
+                    {card.title}
+                  </h2>
+                  <div className={`my-2 h-[3px] w-10 rounded-full ${card.accentBar}`} />
+                  <p className="text-xs leading-relaxed font-medium text-slate-700 sm:text-[13px]">
+                    {card.desc}
+                  </p>
                 </div>
-                <h2 className="text-base font-bold text-navy-900">{card.title}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">{card.desc}</p>
-              </div>
+
+                {/* Animated 3D Illustration */}
+                <motion.div
+                  aria-hidden="true"
+                  animate={{
+                    y: [0, -6, 0],
+                    rotate: [0, 0.9, 0, -0.7, 0],
+                    scale: [1, 1.025, 1],
+                  }}
+                  transition={{
+                    duration: 4.6,
+                    delay: card.floatDelay,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="pointer-events-none absolute right-1 bottom-1 w-[46%] max-w-[165px]"
+                >
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    className="h-auto w-full rounded-2xl object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  />
+                </motion.div>
+              </motion.article>
             );
           })}
         </div>
@@ -419,37 +495,145 @@ export default function HomePage() {
 
       {/* 3. Zenin Company Introduction */}
       <section className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 rounded-3xl border border-paleblue-200 bg-paleblue-50/50 p-6 sm:p-10 lg:grid-cols-12">
-          <div className="flex justify-center lg:col-span-4">
-            <div className="rounded-3xl border border-mint-200 bg-white p-6 text-center shadow-xs">
-              <img
-                src={zeninLogo}
-                alt="Zenin Pharmaceuticals Logo"
-                className="mx-auto h-24 w-auto object-contain"
-              />
-              <p className="mt-3 font-serif text-xs italic text-pharma-700">
+        <div className="relative overflow-hidden rounded-3xl border border-mint-200/80 bg-gradient-to-r from-[#f4fbf6] via-white to-[#eef7f1] shadow-[0_10px_32px_-12px_rgba(12,35,64,0.08)]">
+          {/* Decorative soft green wave background */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 120"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute right-0 bottom-0 left-0 z-0 h-14 w-full opacity-55"
+          >
+            <path
+              fill="#c7ecd7"
+              d="M0,64 C240,120 480,10 720,64 C960,118 1200,20 1440,72 L1440,120 L0,120 Z"
+            />
+          </svg>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -left-16 h-56 w-56 rounded-full bg-mint-100/75 blur-2xl"
+          />
+
+          {/* Right studio photograph backdrop on desktop */}
+          <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%]">
+            <img
+              src={aboutPharmaStudio}
+              alt="Zenin Pharmaceuticals mortar, amber medicine bottles and capsules"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/35 to-transparent" />
+          </div>
+
+          <div className="relative z-10 grid items-center gap-5 p-5 sm:p-6 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:py-6">
+            {/* Left Logo & Tagline */}
+            <div className="flex flex-col items-center justify-center lg:col-span-3 lg:border-r lg:border-pharma-200/80 lg:pr-5">
+              <div className="rounded-2xl border border-mint-100 bg-white px-5 py-3 shadow-sm">
+                <img
+                  src={zeninLogo}
+                  alt="Zenin Pharmaceuticals Logo"
+                  className="mx-auto h-16 w-auto object-contain sm:h-18"
+                />
+              </div>
+              <p className="mt-2.5 font-serif text-xs font-semibold italic text-pharma-700 sm:text-[13px]">
                 “Your Health is our Priority...”
               </p>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 12"
+                className="mt-1 h-2 w-32 text-pharma-600"
+                fill="none"
+              >
+                <path
+                  d="M2 9 C55 2, 125 2, 178 7"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
-          </div>
-          <div className="space-y-3 lg:col-span-8">
-            <Badge tone="blue">About Zenin Pharmaceuticals</Badge>
-            <h2 className="text-2xl font-extrabold text-navy-950 sm:text-3xl">
-              Committed to Accessible, Quality-First Healthcare
-            </h2>
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              Established in 2017 in Visakhapatnam, Andhra Pradesh, Zenin Pharmaceuticals is an
-              ISO 9001:2015 Certified company with 150+ formulations across 16 therapeutic
-              sections, 40+ WHO-GMP certified partner manufacturers, and our PCD division Inward
-              Research Sciences.
-            </p>
-            <div className="pt-1">
-              <Link to="/about">
-                <Button variant="outline" size="sm">
+
+            {/* Middle Content & 6-Column Highlights Strip */}
+            <div className="space-y-3 lg:col-span-7 xl:col-span-6">
+              <div className="flex items-center gap-2.5 text-xs font-bold sm:text-[13px]">
+                <span>
+                  <span className="text-navy-950">About </span>
+                  <span className="text-pharma-700">Zenin Pharmaceuticals</span>
+                </span>
+                <span className="h-[1.5px] w-10 rounded-full bg-pharma-600/60" aria-hidden="true" />
+              </div>
+
+              <div>
+                <h2 className="text-xl leading-tight font-extrabold tracking-tight text-navy-950 sm:text-2xl lg:text-[28px]">
+                  Committed to Accessible,
+                  <span className="block text-pharma-700">Quality-First Healthcare</span>
+                </h2>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 12"
+                  className="mt-0.5 h-2 w-36 text-pharma-600"
+                  fill="none"
+                >
+                  <path
+                    d="M2 9 C65 2, 155 2, 218 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
+              <p className="max-w-2xl text-xs leading-relaxed text-slate-700 sm:text-[13px]">
+                Established in 2017 in Visakhapatnam, Andhra Pradesh, Zenin Pharmaceuticals is an
+                ISO 9001:2015 Certified company with 150+ formulations across 16 therapeutic
+                sections, 40+ WHO-GMP certified partner manufacturers, and our PCD division Inward
+                Research Sciences.
+              </p>
+
+              {/* 6-Item Trust Metrics Strip */}
+              <div className="grid grid-cols-2 divide-mint-200/80 rounded-2xl border border-mint-200/90 bg-white/85 px-1.5 py-2 shadow-xs backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6 lg:divide-x">
+                {[
+                  { icon: Calendar, value: '2017', label: 'Established' },
+                  { icon: Award, value: 'ISO 9001:2015', label: 'Certified' },
+                  { icon: Pill, value: '150+', label: 'Formulations' },
+                  { icon: Layers, value: '16', label: 'Therapeutic Sections' },
+                  { icon: Handshake, value: '40+', label: 'WHO-GMP Partners' },
+                  { icon: FlaskConical, value: 'PCD Division', label: 'Inward Research Sciences' },
+                ].map((stat) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <div
+                      key={stat.value}
+                      className="flex flex-col items-center px-1.5 py-1 text-center"
+                    >
+                      <StatIcon className="h-4 w-4 text-pharma-600" aria-hidden="true" />
+                      <span className="mt-1 text-[11px] font-extrabold leading-tight text-navy-950">
+                        {stat.value}
+                      </span>
+                      <span className="mt-0.5 text-[9.5px] leading-tight font-medium text-slate-600">
+                        {stat.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-0.5">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-pharma-700 px-5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-navy-900 sm:text-[13px]"
+                >
                   Learn More About Zenin
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-              </Link>
+                </Link>
+              </div>
+            </div>
+
+            {/* Mobile/Tablet Studio Image */}
+            <div className="overflow-hidden rounded-2xl border border-mint-200 lg:hidden">
+              <img
+                src={aboutPharmaStudio}
+                alt="Zenin Pharmaceuticals mortar, amber medicine bottles and capsules"
+                className="h-56 w-full object-cover"
+              />
             </div>
           </div>
         </div>
