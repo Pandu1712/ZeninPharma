@@ -309,7 +309,7 @@ export default function ProductDetailPage() {
       {product.relatedProducts && product.relatedProducts.length > 0 && (
         <section className="mt-14 border-t border-paleblue-100 pt-10">
           <h2 className="text-xl font-extrabold text-navy-950">Related Formulations</h2>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {product.relatedProducts.map((rel) => (
               <ProductCard
                 key={rel.id}

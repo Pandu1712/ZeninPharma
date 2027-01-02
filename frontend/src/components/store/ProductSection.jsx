@@ -122,7 +122,7 @@ export default function ProductSection({
           <EmptyState icon={PackageOpen} title={emptyTitle} description={emptyDescription} />
         )}
         {!isLoading && !isError && products.length > 0 && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

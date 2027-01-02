@@ -33,7 +33,7 @@ import {
   UserCheck,
   Wind,
 } from 'lucide-react';
-import heroDeliveryImg from '../assets/hero-delivery.jpg';
+import heroDeliveryImg from '../assets/hero-delivery-16x9.jpg';
 import heroAllergicImg from '../assets/hero-allergic-care.jpg';
 import heroGynecologyImg from '../assets/hero-gynecology-care.jpg';
 import whyBanyanTreeImg from '../assets/why-banyan-tree.jpg';
@@ -252,13 +252,13 @@ export default function HomePage() {
       />
 
       {/* 1. Premium Hero Carousel Section */}
-      <section className="px-2 pt-3 pb-3 sm:px-4 lg:px-6">
+      <section className="px-2 pt-2 pb-2 sm:px-4 lg:px-6">
         <div
           onMouseEnter={() => setHeroPaused(true)}
           onMouseLeave={() => setHeroPaused(false)}
-          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:h-[calc(100vh-176px)] lg:min-h-[430px] lg:max-h-[640px] lg:flex-col lg:justify-between"
+          className="relative mx-auto max-w-[1920px] overflow-hidden rounded-[24px] bg-[#0c2344] text-white shadow-sm lg:flex lg:h-[calc(100dvh-172px)] lg:min-h-[390px] lg:max-h-[600px] lg:flex-col lg:justify-between"
         >
-          <div className="relative my-auto flex flex-1 items-center px-6 pt-5 pb-3 sm:px-10 lg:px-12 lg:py-3">
+          <div className="relative my-auto flex flex-1 items-center px-6 pt-4 pb-2 sm:px-10 lg:px-12 lg:py-2">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide.id}
@@ -266,9 +266,9 @@ export default function HomePage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="grid w-full items-center gap-5 lg:grid-cols-12"
+                className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-8"
               >
-                <div className="relative z-10 space-y-3 lg:col-span-7">
+                <div className="relative z-10 space-y-3 lg:col-span-6">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex -space-x-2">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0c2344] bg-mint-100 text-pharma-700">
@@ -323,12 +323,12 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
+                <div className="relative flex justify-center lg:col-span-6 lg:justify-end">
                   {currentSlide.type === 'photo' ? (
                     <motion.div
                       animate={{ y: [0, -6, 0] }}
                       transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                      className="relative"
+                      className="relative w-full max-w-[560px]"
                     >
                       {/* Soft luminous ambient halo behind the hero showcase card */}
                       <div
@@ -339,12 +339,12 @@ export default function HomePage() {
                       />
 
                       {/* Frosted Glass Premium Frame */}
-                      <div className="relative rounded-[26px] border border-white/30 bg-white/12 p-2 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.58)] backdrop-blur-md">
-                        <div className="relative overflow-hidden rounded-[20px] ring-1 ring-white/40">
+                      <div className="relative w-full rounded-[26px] border border-white/30 bg-white/12 p-2 shadow-[0_24px_56px_-14px_rgba(0,0,0,0.58)] backdrop-blur-md">
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-[#0c2344] ring-1 ring-white/40">
                           <img
                             src={currentSlide.photo}
                             alt={currentSlide.photoAlt}
-                            className="h-48 w-auto object-cover object-top sm:h-60 lg:h-[268px]"
+                            className="h-full w-full object-cover object-center"
                           />
                           {/* Subtle glossy diagonal rim sheen */}
                           <div
@@ -384,7 +384,7 @@ export default function HomePage() {
                       </div>
                     </motion.div>
                   ) : (
-                    <div className="grid w-full max-w-md grid-cols-3 gap-3">
+                    <div className="grid w-full max-w-xl grid-cols-3 gap-3.5">
                       {currentSlide.showcaseImages.map((item) => (
                         <div
                           key={item.label}
@@ -447,7 +447,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative z-20 px-4 pb-3 sm:px-8 lg:px-12 lg:pb-4">
+          <div className="relative z-20 px-4 pb-2.5 sm:px-8 lg:px-12 lg:pb-3">
             <form
               onSubmit={handleQuickFilter}
               className="flex flex-col gap-3 rounded-2xl bg-white p-3.5 text-navy-900 shadow-lg lg:flex-row lg:items-center lg:rounded-full lg:px-5 lg:py-2.5"
